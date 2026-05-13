@@ -1,0 +1,1099 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-01-25 15:58+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: engage/templates/FAQ.html:8
+msgid "FAQ"
+msgstr ""
+
+#: engage/templates/about.html:9 engage/templates/master.html:1706
+msgid "ENGAGE AND MORE"
+msgstr ""
+
+#: engage/templates/admin/base.html:275
+msgid "OK"
+msgstr ""
+
+#: engage/templates/admin/base.html:288 engage/templates/profile.html:75
+#: engage/templates/profile.html:537
+msgid "Settings"
+msgstr ""
+
+#: engage/templates/admin/base.html:302 engage/templates/admin/base.html:311
+#: engage/templates/admin/iframes/cash.html:24
+#: engage/templates/admin/iframes/cash.html:33
+#: engage/templates/admin/iframes/datasync.html:25
+#: engage/templates/admin/iframes/datasync.html:34
+#: engage/templates/admin/iframes/prize.html:25
+#: engage/templates/admin/iframes/prize.html:34
+#: engage/templates/admin/iframes/subunsub.html:23
+#: engage/templates/admin/iframes/subunsub.html:32
+msgid "Engage"
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:33
+msgid "Please correct the error below."
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:33
+msgid "Please correct the errors below."
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:49
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. Would you like to login to a different account?"
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:87
+msgid ""
+" You have been locked out for '+aux[1]+ ' minute(s).<br>Please <a href=\"./"
+"\">try again</a> later."
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:117
+msgid "OTP Device:"
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:122
+msgid "OTP Token:"
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:131
+msgid "Forgotten your password or username?"
+msgstr ""
+
+#: engage/templates/admin/captcha_login.html:135
+msgid "Log in"
+msgstr ""
+
+#: engage/templates/admin/custom_index.html:7
+msgid "Recent actions"
+msgstr ""
+
+#: engage/templates/admin/custom_index.html:8
+msgid "All users"
+msgstr ""
+
+#: engage/templates/admin/custom_index.html:16
+msgid "None available"
+msgstr ""
+
+#: engage/templates/admin/custom_index.html:30
+msgid "Unknown content"
+msgstr ""
+
+#: engage/templates/disclaimer.html:9 engage/templates/profile.html:571
+msgid "Disclaimer"
+msgstr ""
+
+#: engage/templates/disclaimer.html:13 engage/templates/master.html:1659
+msgid ""
+"All the information on this website is published in good faith and for "
+"general information purpose only."
+msgstr ""
+
+#: engage/templates/disclaimer.html:15 engage/templates/master.html:1661
+msgid ""
+"MTN Engage does not make any warranties about the completeness, reliability "
+"and accuracy of this information. Any action you take upon the information "
+"you find on this website (MTN Engage), is strictly at your own risk. MTN "
+"Engage will not be liable for any losses and/or damages in connection with "
+"the use of our website."
+msgstr ""
+
+#: engage/templates/disclaimer.html:17
+msgid ""
+"From our website, you can visit other websites by following hyperlinks to "
+"such external sites. While we strive to provide only quality links to useful "
+"and ethical websites, we have no control over the content and nature of "
+"these sites. These links to other websites do not imply a recommendation for "
+"all the content found on these sites. Site owners and content may change "
+"without notice and may occur before we have the opportunity to remove a link "
+"which may have gone "
+msgstr ""
+
+#: engage/templates/disclaimer.html:19 engage/templates/master.html:1665
+msgid ""
+"Please be also aware that when you leave our website, other sites may have "
+"different privacy policies and terms which are beyond our control. Please be "
+"sure to check the Privacy Policies of these sites as well as their \"Terms "
+"of Service\" before engaging in any business or uploading any information."
+msgstr ""
+
+#: engage/templates/index.html:18
+msgid "\"winners\" "
+msgstr ""
+
+#: engage/templates/index.html:19
+msgid ""
+"\"Please login or register to Engage to be able to play leisure games, earn "
+"coins, and win multiple prizes\" "
+msgstr ""
+
+#: engage/templates/index.html:20
+msgid ""
+"\"Please login or register to Engage to be able to play featured games and "
+"win multiple prizes\" "
+msgstr ""
+
+#: engage/templates/index.html:21
+msgid ""
+"\"Please login or register to Engage to be able to join tournaments and "
+"compete with others to earn many cash and other prizes\" "
+msgstr ""
+
+#: engage/templates/index.html:22
+msgid ""
+"\"Please login or register to Engage to buy coins, increase your balance, "
+"and win multiple cash and other prizes\" "
+msgstr ""
+
+#: engage/templates/index.html:23
+msgid ""
+"\"Please login or register to Engage to redeem gifts and win multiple cash "
+"and other prizes\" "
+msgstr ""
+
+#: engage/templates/index.html:24
+msgid "\"JOIN NOW\" "
+msgstr ""
+
+#: engage/templates/index.html:205
+msgid "PLAY, WIN AND EARN COINS"
+msgstr ""
+
+#: engage/templates/index.html:206
+msgid "PLAY ANY OF THE FEATURED GAMES"
+msgstr ""
+
+#: engage/templates/index.html:274 engage/templates/master.html:361
+#: engage/templates/profile.html:107 engage/templates/public-profile.html:85
+msgid "Tournaments"
+msgstr ""
+
+#: engage/templates/index.html:275
+msgid "Play Games"
+msgstr ""
+
+#: engage/templates/index.html:281
+msgid "ALL"
+msgstr ""
+
+#: engage/templates/index.html:285
+msgid "Upcoming"
+msgstr ""
+
+#: engage/templates/index.html:288
+msgid "Ongoing"
+msgstr ""
+
+#: engage/templates/index.html:292
+msgid "Previous"
+msgstr ""
+
+#: engage/templates/index.html:295
+msgid "All Games Tournaments"
+msgstr ""
+
+#: engage/templates/index.html:310
+msgid "PREMIUM"
+msgstr ""
+
+#: engage/templates/index.html:314
+msgid "FREE"
+msgstr ""
+
+#: engage/templates/index.html:499 engage/templates/master.html:499
+#: engage/templates/master.html:532
+msgid "WINNERS"
+msgstr ""
+
+#: engage/templates/index.html:501
+msgid "Games Tournaments"
+msgstr ""
+
+#: engage/templates/index.html:523
+msgid "Last Updated:"
+msgstr ""
+
+#: engage/templates/index.html:562
+msgid "Ad Image/Video Here"
+msgstr ""
+
+#: engage/templates/index.html:571 engage/templates/register.html:6684
+#: engage/templates/register1.html:4324 engage/templates/register2.html:4308
+#: engage/templates/register3.html:4355 engage/templates/tournament.html:161
+msgid "Join Now"
+msgstr ""
+
+#: engage/templates/index.html:582 engage/templates/profile.html:550
+#: engage/templates/profile.html:775
+msgid "Share Engage"
+msgstr ""
+
+#: engage/templates/index.html:599 engage/templates/profile.html:792
+msgid "COPY"
+msgstr ""
+
+#: engage/templates/master.html:391
+msgid "LOGIN / SIGNUP"
+msgstr ""
+
+#: engage/templates/master.html:398
+msgid "My Profile"
+msgstr ""
+
+#: engage/templates/master.html:416
+msgid "Notifications"
+msgstr ""
+
+#: engage/templates/master.html:471 engage/templates/master.html:520
+msgid "TOURNAMENTS"
+msgstr ""
+
+#: engage/templates/master.html:473 engage/templates/master.html:480
+#: engage/templates/master.html:487 engage/templates/master.html:494
+#: engage/templates/master.html:501
+msgid "new"
+msgstr ""
+
+#: engage/templates/master.html:478 engage/templates/master.html:523
+msgid "GAMES"
+msgstr ""
+
+#: engage/templates/master.html:485 engage/templates/master.html:526
+msgid "PRIZES"
+msgstr ""
+
+#: engage/templates/master.html:492 engage/templates/master.html:529
+msgid "REDEEM"
+msgstr ""
+
+#: engage/templates/master.html:542
+msgid "MY PROFILE"
+msgstr ""
+
+#: engage/templates/master.html:576 engage/templates/master.html:1570
+#: engage/templates/profile.html:557
+msgid "FAQs"
+msgstr ""
+
+#: engage/templates/master.html:582 engage/templates/profile.html:566
+#: engage/templates/terms.html:9
+msgid "Terms & Conditions"
+msgstr ""
+
+#: engage/templates/master.html:588 engage/templates/profile.html:555
+msgid "About"
+msgstr ""
+
+#: engage/templates/master.html:592
+msgid "Contact Engage"
+msgstr ""
+
+#: engage/templates/master.html:596
+msgid "Support"
+msgstr ""
+
+#: engage/templates/master.html:650
+msgid "LOGIN"
+msgstr ""
+
+#: engage/templates/master.html:660 engage/templates/master.html:1296
+#: engage/templates/register.html:6660 engage/templates/register1.html:4308
+#: engage/templates/register2.html:4292 engage/templates/register3.html:4339
+msgid "Enter MTN Number"
+msgstr ""
+
+#: engage/templates/master.html:664 engage/templates/master.html:700
+#: engage/templates/master.html:711 engage/templates/master.html:1299
+#: engage/templates/master.html:1328
+msgid "Next"
+msgstr ""
+
+#: engage/templates/master.html:670
+msgid "Don’t have an account?"
+msgstr ""
+
+#: engage/templates/master.html:672
+msgid "Register!"
+msgstr ""
+
+#: engage/templates/master.html:695 engage/templates/master.html:706
+#: engage/templates/register2.html:4310 engage/templates/register3.html:4357
+#: engage/templates/wait.html:46
+msgid "Change Number"
+msgstr ""
+
+#: engage/templates/master.html:736
+msgid "Please wait for confirmation"
+msgstr ""
+
+#: engage/templates/master.html:754 engage/templates/profile.html:363
+#: engage/templates/profile.html:482
+msgid "Loading..."
+msgstr ""
+
+#: engage/templates/master.html:760
+msgid "Close"
+msgstr ""
+
+#: engage/templates/master.html:763
+msgid "Please wait while we process your request..."
+msgstr ""
+
+#: engage/templates/master.html:793
+msgid "CONTACT ENGAGE"
+msgstr ""
+
+#: engage/templates/master.html:1161 engage/templates/master.html:1261
+#: engage/templates/profile.html:755
+msgid "SEND"
+msgstr ""
+
+#: engage/templates/master.html:1191
+msgid "CONTACT SUPPORT"
+msgstr ""
+
+#: engage/templates/master.html:1221
+msgid "I Need Support With"
+msgstr ""
+
+#: engage/templates/master.html:1224
+msgid "Unable to subscribe to Engage"
+msgstr ""
+
+#: engage/templates/master.html:1227
+msgid "Problem with account access"
+msgstr ""
+
+#: engage/templates/master.html:1230
+msgid "Locked or suspended account issue"
+msgstr ""
+
+#: engage/templates/master.html:1232
+msgid "Queries about tournaments"
+msgstr ""
+
+#: engage/templates/master.html:1235
+msgid "Games not working for me"
+msgstr ""
+
+#: engage/templates/master.html:1238
+msgid "Help using Engage"
+msgstr ""
+
+#: engage/templates/master.html:1241
+msgid "Help with paid features"
+msgstr ""
+
+#: engage/templates/master.html:1244
+msgid "Question about Prizes"
+msgstr ""
+
+#: engage/templates/master.html:1247
+msgid "Redeem Coins queries"
+msgstr ""
+
+#: engage/templates/master.html:1250
+msgid "Other problem or issue"
+msgstr ""
+
+#: engage/templates/master.html:1305
+msgid "You already have an account?"
+msgstr ""
+
+#: engage/templates/master.html:1307
+msgid "Login!"
+msgstr ""
+
+#: engage/templates/master.html:1351
+msgid "RECOVER PASSWORD"
+msgstr ""
+
+#: engage/templates/master.html:1362
+msgid "Enter your registered email to receive the password reset"
+msgstr ""
+
+#: engage/templates/master.html:1365
+msgid "RESET PASSWORD"
+msgstr ""
+
+#: engage/templates/master.html:1418
+msgid "Purchase"
+msgstr ""
+
+#: engage/templates/master.html:1421 engage/templates/prizes.html:248
+#: engage/templates/prizes.html:277 engage/templates/profile.html:657
+#: engage/templates/profile.html:823 engage/templates/public-profile.html:455
+#: engage/templates/public-profile.html:480
+#: engage/templates/tournament.html:444
+msgid "Cancel"
+msgstr ""
+
+#: engage/templates/master.html:1496
+msgid "Please resume and watch full video to collect your reward"
+msgstr ""
+
+#: engage/templates/master.html:1626
+msgid "PRIVACY POLICY"
+msgstr ""
+
+#: engage/templates/master.html:1631
+msgid ""
+"To be transparent with your users about what personal information you "
+"collect and what you do with it, you are required to publish a Privacy "
+"Policy agreement on your website or give in-app access to it."
+msgstr ""
+
+#: engage/templates/master.html:1633
+msgid ""
+"Websites usually post a link to the complete Privacy Policy agreement from "
+"the footer of the website, whereas apps generally add the Privacy Policy to "
+"an \"About\" or \"Legal\" menu."
+msgstr ""
+
+#: engage/templates/master.html:1635
+msgid ""
+"Another popular location for ecommerce store apps and websites is the "
+"checkout page, or account registration page if you don\\"
+msgstr ""
+
+#: engage/templates/master.html:1654
+msgid "DISCLAIMER"
+msgstr ""
+
+#: engage/templates/master.html:1663
+msgid ""
+"From our website, you can visit other websites by following hyperlinks to "
+"such external sites. While we strive to provide only quality links to useful "
+"and ethical websites, we have no control over the content and nature of "
+"these sites. These links to other websites do not imply a recommendation for "
+"all the content found on these sites. Site owners and content may change "
+"without notice and may occur before we have the opportunity to remove a link "
+"which may have gone \\"
+msgstr ""
+
+#: engage/templates/master.html:1683
+msgid "TERMS & CONDITIONS"
+msgstr ""
+
+#: engage/templates/master.html:1760
+msgid "MTN Number"
+msgstr ""
+
+#: engage/templates/master.html:1767
+msgid "Name"
+msgstr ""
+
+#: engage/templates/master.html:1775
+msgid "Email"
+msgstr ""
+
+#: engage/templates/master.html:1784
+msgid "Date Of Birth"
+msgstr ""
+
+#: engage/templates/master.html:1867
+msgid "Nationality"
+msgstr ""
+
+#: engage/templates/master.html:1874
+msgid "Country"
+msgstr ""
+
+#: engage/templates/master.html:1890
+msgid "Gender"
+msgstr ""
+
+#: engage/templates/master.html:1895
+msgid "Male"
+msgstr ""
+
+#: engage/templates/master.html:1899
+msgid "Female"
+msgstr ""
+
+#: engage/templates/master.html:1907
+msgid "State"
+msgstr ""
+
+#: engage/templates/master.html:1963 engage/templates/master.html:1985
+msgid "CONGRATULATIONS"
+msgstr ""
+
+#: engage/templates/master.html:1967
+msgid "You have Earned 50 coins by clicking on the video."
+msgstr ""
+
+#: engage/templates/master.html:1968
+msgid "Watch and click to earn more!"
+msgstr ""
+
+#: engage/templates/master.html:1970
+msgid "WATCH"
+msgstr ""
+
+#: engage/templates/master.html:1989
+msgid "You have earned 5 coins for watching!"
+msgstr ""
+
+#: engage/templates/master.html:1990
+msgid "Earn 50 coins by clicking on the video."
+msgstr ""
+
+#: engage/templates/master.html:2008
+msgid "LIMIT REACHED"
+msgstr ""
+
+#: engage/templates/master.html:2014
+msgid "earn more coins later."
+msgstr ""
+
+#: engage/templates/master.html:2016 engage/templates/master.html:2038
+msgid "CLOSE"
+msgstr ""
+
+#: engage/templates/master.html:2031
+msgid "VIDEO NOT READY YET"
+msgstr ""
+
+#: engage/templates/master.html:2035
+msgid "The next video is not yet ready,"
+msgstr ""
+
+#: engage/templates/master.html:2036
+msgid "please try again later"
+msgstr ""
+
+#: engage/templates/privacy.html:9 engage/templates/profile.html:568
+msgid "Privacy Policy"
+msgstr ""
+
+#: engage/templates/prizes.html:40
+msgid "Tournaments Prizes"
+msgstr ""
+
+#: engage/templates/prizes.html:42 engage/templates/profile.html:125
+#: engage/templates/profile.html:673
+msgid "Redeem Coins"
+msgstr ""
+
+#: engage/templates/prizes.html:47 engage/templates/prizes.html:98
+#, python-format
+msgid ""
+"<span>Your Engage Coins balance is <span class=\"user-coins\">%(coins)s</"
+"span></span>"
+msgstr ""
+
+#: engage/templates/prizes.html:58
+msgid "ALL PRIZES"
+msgstr ""
+
+#: engage/templates/prizes.html:62
+msgid "CASH"
+msgstr ""
+
+#: engage/templates/prizes.html:66
+msgid "TICKETS"
+msgstr ""
+
+#: engage/templates/prizes.html:70
+msgid "DATA PACKAGES"
+msgstr ""
+
+#: engage/templates/prizes.html:132
+#, python-format
+msgid "Engage Coins required: %(coins)s"
+msgstr ""
+
+#: engage/templates/prizes.html:235
+msgid "Redeem Gift"
+msgstr ""
+
+#: engage/templates/prizes.html:241
+msgid "You need (NbrCoins) coins to Redeem. Confirm to proceed?"
+msgstr ""
+
+#: engage/templates/prizes.html:245 engage/templates/prizes.html:274
+#: engage/templates/profile.html:654 engage/templates/profile.html:820
+#: engage/templates/public-profile.html:454
+#: engage/templates/public-profile.html:477 engage/templates/register.html:6717
+#: engage/templates/register1.html:4345 engage/templates/register2.html:4329
+#: engage/templates/register3.html:4376
+msgid "Confirm"
+msgstr ""
+
+#: engage/templates/prizes.html:264
+msgid "Buy Coins"
+msgstr ""
+
+#: engage/templates/profile.html:84 engage/templates/profile.html:118
+msgid "Engage coins"
+msgstr ""
+
+#: engage/templates/profile.html:98 engage/templates/public-profile.html:81
+msgid "Profile"
+msgstr ""
+
+#: engage/templates/profile.html:102 engage/templates/public-profile.html:82
+msgid "Friends"
+msgstr ""
+
+#: engage/templates/profile.html:143
+msgid "Last Played Games"
+msgstr ""
+
+#: engage/templates/profile.html:146 engage/templates/profile.html:181
+#: engage/templates/profile.html:198 engage/templates/profile.html:215
+#: engage/templates/profile.html:269 engage/templates/profile.html:308
+#: engage/templates/profile.html:588 engage/templates/public-profile.html:186
+#: engage/templates/public-profile.html:303
+#: engage/templates/public-profile.html:384
+msgid "View All"
+msgstr ""
+
+#: engage/templates/profile.html:178
+msgid "Joined tournaments"
+msgstr ""
+
+#: engage/templates/profile.html:195 engage/templates/public-profile.html:184
+msgid "Stickers"
+msgstr ""
+
+#: engage/templates/profile.html:212
+msgid "Trophies"
+msgstr ""
+
+#: engage/templates/profile.html:242 engage/templates/public-profile.html:231
+msgid "FRIENDS"
+msgstr ""
+
+#: engage/templates/profile.html:252
+msgid "Search users and friends"
+msgstr ""
+
+#: engage/templates/profile.html:268
+msgid "Upcoming tournaments"
+msgstr ""
+
+#: engage/templates/profile.html:306
+msgid "Played tournaments"
+msgstr ""
+
+#: engage/templates/profile.html:350 engage/templates/profile.html:644
+msgid "Unlock VIP"
+msgstr ""
+
+#: engage/templates/profile.html:357
+msgid "Activity Points"
+msgstr ""
+
+#: engage/templates/profile.html:400
+msgid "Buy This Stage and get the following:"
+msgstr ""
+
+#: engage/templates/profile.html:403
+msgid "Free Movie"
+msgstr ""
+
+#: engage/templates/profile.html:408
+msgid "Coins"
+msgstr ""
+
+#: engage/templates/profile.html:415
+msgid "GB"
+msgstr ""
+
+#: engage/templates/profile.html:421
+msgid "SKIP"
+msgstr ""
+
+#: engage/templates/profile.html:422
+msgid "PURCHASE"
+msgstr ""
+
+#: engage/templates/profile.html:462 engage/templates/profile.html:473
+msgid "Points"
+msgstr ""
+
+#: engage/templates/profile.html:477
+msgid "Done"
+msgstr ""
+
+#: engage/templates/profile.html:543
+msgid "Edit Profile"
+msgstr ""
+
+#: engage/templates/profile.html:544
+msgid "Upgrade Membership"
+msgstr ""
+
+#: engage/templates/profile.html:560
+msgid "Contact Support"
+msgstr ""
+
+#: engage/templates/profile.html:576
+msgid "Logout"
+msgstr ""
+
+#: engage/templates/profile.html:626
+msgid "You don\\"
+msgstr ""
+
+#: engage/templates/profile.html:629
+msgid "Add friends"
+msgstr ""
+
+#: engage/templates/profile.html:649
+msgid "Are you sure you want to unlock VIP access to the battlepass?"
+msgstr ""
+
+#: engage/templates/profile.html:675
+msgid "Select a Package"
+msgstr ""
+
+#: engage/templates/profile.html:695
+msgid "Bonus"
+msgstr ""
+
+#: engage/templates/profile.html:719
+msgid "BUY NOW"
+msgstr ""
+
+#: engage/templates/profile.html:740
+msgid "Send Coins"
+msgstr ""
+
+#: engage/templates/profile.html:745
+msgid "Enter Amount"
+msgstr ""
+
+#: engage/templates/profile.html:811
+msgid "Alert"
+msgstr ""
+
+#: engage/templates/profile.html:816
+msgid "Are you sure you want to remove this friend?"
+msgstr ""
+
+#: engage/templates/public-profile.html:58
+msgid "Remove Friend"
+msgstr ""
+
+#: engage/templates/public-profile.html:64
+msgid "Friend Request Sent"
+msgstr ""
+
+#: engage/templates/public-profile.html:73
+msgid "Add Friend"
+msgstr ""
+
+#: engage/templates/public-profile.html:422
+msgid "Register"
+msgstr ""
+
+#: engage/templates/public-profile.html:451
+msgid "Are you sure you want to send this user a friend request?"
+msgstr ""
+
+#: engage/templates/register.html:52 engage/templates/register1.html:52
+#: engage/templates/register2.html:52 engage/templates/register3.html:52
+msgid "winners"
+msgstr ""
+
+#: engage/templates/register.html:53 engage/templates/register1.html:53
+#: engage/templates/register2.html:53 engage/templates/register3.html:53
+msgid ""
+"Please login or register to Engage to be able to play leisure games, earn "
+"coins, and win multiple prizes"
+msgstr ""
+
+#: engage/templates/register.html:54 engage/templates/register1.html:54
+#: engage/templates/register2.html:54 engage/templates/register3.html:54
+msgid ""
+"Please login or register to Engage to be able to play featured games and win "
+"multiple prizes"
+msgstr ""
+
+#: engage/templates/register.html:55 engage/templates/register1.html:55
+#: engage/templates/register2.html:55 engage/templates/register3.html:55
+msgid ""
+"Please login or register to Engage to be able to join tournaments and "
+"compete with others to earn many cash and other prizes"
+msgstr ""
+
+#: engage/templates/register.html:56 engage/templates/register1.html:56
+#: engage/templates/register2.html:56 engage/templates/register3.html:56
+msgid ""
+"Please login or register to Engage to buy coins, increase your balance, and "
+"win multiple cash and other prizes"
+msgstr ""
+
+#: engage/templates/register.html:57 engage/templates/register1.html:57
+#: engage/templates/register2.html:57 engage/templates/register3.html:57
+msgid ""
+"Please login or register to Engage to redeem gifts and win multiple cash and "
+"other prizes"
+msgstr ""
+
+#: engage/templates/register.html:58 engage/templates/register1.html:58
+#: engage/templates/register2.html:58 engage/templates/register3.html:58
+#: engage/templates/tournament.html:178
+msgid "JOIN NOW"
+msgstr ""
+
+#: engage/templates/register.html:6662
+msgid "NEXT"
+msgstr ""
+
+#: engage/templates/register.html:6666
+msgid "Select your subscription Preference"
+msgstr ""
+
+#: engage/templates/register.html:6677 engage/templates/register1.html:4316
+#: engage/templates/register2.html:4300 engage/templates/register3.html:4347
+msgid "N50 Daily"
+msgstr ""
+
+#: engage/templates/register.html:6680 engage/templates/register1.html:4319
+#: engage/templates/register2.html:4303 engage/templates/register3.html:4350
+msgid "Free"
+msgstr ""
+
+#: engage/templates/register.html:6698 engage/templates/register1.html:4337
+#: engage/templates/register2.html:4322 engage/templates/register3.html:4369
+msgid "A pincode was sent to the provided phone number."
+msgstr ""
+
+#: engage/templates/register.html:6699 engage/templates/register1.html:4338
+#: engage/templates/register2.html:4323 engage/templates/register3.html:4370
+msgid "Please enter it to proceed."
+msgstr ""
+
+#: engage/templates/register.html:6711 engage/templates/register.html:6723
+#: engage/templates/register1.html:4351 engage/templates/register2.html:4335
+#: engage/templates/register3.html:4382
+msgid "Didn't receive pincode? "
+msgstr ""
+
+#: engage/templates/register.html:6711 engage/templates/register.html:6723
+#: engage/templates/register1.html:4351 engage/templates/register2.html:4335
+#: engage/templates/register3.html:4382
+msgid "Send again"
+msgstr ""
+
+#: engage/templates/register.html:6751
+msgid "I ACCEPT"
+msgstr ""
+
+#: engage/templates/register.html:6752
+msgid "GO BACK"
+msgstr ""
+
+#: engage/templates/register1.html:4313 engage/templates/register2.html:4297
+#: engage/templates/register3.html:4344
+msgid "N30 Daily"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:4
+msgid "Documentation"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:4
+msgid "Change password"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:7
+msgid "Log out"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:12
+msgid "Home"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:13
+msgid "Password change"
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:18
+msgid "Your password was changed."
+msgstr ""
+
+#: engage/templates/registration/password_change_done.html:19
+msgid "Change it again"
+msgstr ""
+
+#: engage/templates/tournament.html:43 engage/templates/tournament.html:88
+msgid "Tournament Started"
+msgstr ""
+
+#: engage/templates/tournament.html:81
+msgid "Tournament Starts in"
+msgstr ""
+
+#: engage/templates/tournament.html:102
+msgid "Summary"
+msgstr ""
+
+#: engage/templates/tournament.html:106 engage/templates/tournament.html:111
+msgid "Participants"
+msgstr ""
+
+#: engage/templates/tournament.html:123
+msgid "Practice"
+msgstr ""
+
+#: engage/templates/tournament.html:128
+msgid "Waiting List"
+msgstr ""
+
+#: engage/templates/tournament.html:132 engage/templates/tournament.html:143
+#: engage/templates/tournament.html:150 engage/templates/tournament.html:166
+msgid "Expired"
+msgstr ""
+
+#: engage/templates/tournament.html:135
+msgid "joined"
+msgstr ""
+
+#: engage/templates/tournament.html:146 engage/templates/tournament.html:157
+#: engage/templates/tournament.html:173
+msgid "Closed"
+msgstr ""
+
+#: engage/templates/tournament.html:153
+msgid "In progress"
+msgstr ""
+
+#: engage/templates/tournament.html:170
+msgid "IN PROGRESS"
+msgstr ""
+
+#: engage/templates/tournament.html:208
+msgid "Tournament Details"
+msgstr ""
+
+#: engage/templates/tournament.html:215
+msgid "Game"
+msgstr ""
+
+#: engage/templates/tournament.html:223
+msgid "Platform"
+msgstr ""
+
+#: engage/templates/tournament.html:232
+msgid "Time"
+msgstr ""
+
+#: engage/templates/tournament.html:268
+msgid "Tournament Prizes"
+msgstr ""
+
+#: engage/templates/tournament.html:277
+msgid "Place"
+msgstr ""
+
+#: engage/templates/tournament.html:291
+msgid "Tournament Rules"
+msgstr ""
+
+#: engage/templates/tournament.html:381 engage/templates/tournament.html:402
+msgid "Cannot join!"
+msgstr ""
+
+#: engage/templates/tournament.html:386
+msgid ""
+"You cannot join this tournament since it has already started. Register to "
+"other tournaments now and win multiple prizes"
+msgstr ""
+
+#: engage/templates/tournament.html:392
+msgid "Good Luck!"
+msgstr ""
+
+#: engage/templates/tournament.html:397
+msgid "This tournament is ongoing, enjoy the game. Good Luck!!"
+msgstr ""
+
+#: engage/templates/tournament.html:407
+msgid ""
+"You cannot join this tournament since it's closed. Register to other "
+"tournaments now and win multiple prizes"
+msgstr ""
+
+#: engage/templates/tournament.html:412
+msgid "Subscribers Only!"
+msgstr ""
+
+#: engage/templates/tournament.html:418
+msgid ""
+"Please upgrade from free package to N50 package to be able to join "
+"tournaments. To upgrade, simply deactivate from the free package by sending "
+"\"DEAC SUB3\" to “8561” then send \"SUB2\" to “8561”."
+msgstr ""
+
+#: engage/templates/tournament.html:420
+msgid "Subscribe now to be able to join any upcoming tournament."
+msgstr ""
+
+#: engage/templates/tournament.html:426
+msgid "Upgrade Subscription"
+msgstr ""
+
+#: engage/templates/tournament.html:433
+msgid ""
+"You are allowed to join one tournament per day. Please upgrade your package "
+"to join multiple tournaments per day"
+msgstr ""
+
+#: engage/templates/tournament.html:437
+msgid "Upgrade"
+msgstr ""
+
+#: engage/templates/tournament.html:451
+msgid "Your profile level is {{ user.level }}!"
+msgstr ""
+
+#: engage/templates/tournament.html:456
+msgid ""
+"The minimum profile level required to join this tournament is {{ tournament."
+"minimum_profile_level }}"
+msgstr ""
+
+#: engage/templates/tournament.html:478 engage/templates/tournament.html:485
+#: engage/templates/tournament.html:535 engage/templates/tournament.html:542
+msgid ""
+"Game account is your in-game ID. You need to create it in the game itself to "
+"be eligible to participate in the tournament."
+msgstr ""
+
+#: engage/templates/tournament.html:481 engage/templates/tournament.html:488
+#: engage/templates/tournament.html:538 engage/templates/tournament.html:545
+msgid "Enter your game account"
+msgstr ""
+
+#: engage/templates/tournament.html:495 engage/templates/tournament.html:552
+msgid "Submit"
+msgstr ""
+
+#: engage/templates/wait.html:40
+msgid "Subscription status is being updated please wait..."
+msgstr ""

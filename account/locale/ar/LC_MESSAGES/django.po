@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-01-25 15:58+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: engage/account/admin.py:76 engage/account/admin.py:99
+#: engage/account/admin.py:156
+msgid "Personal info"
+msgstr "المعلومات الشخصية "
+
+#: engage/account/admin.py:77 engage/account/admin.py:100
+#: engage/account/admin.py:157
+msgid "Permissions"
+msgstr "الاذونات/ المسموح به"
+
+#: engage/account/models.py:59
+#, python-format
+msgid "%(subdata)s is not a valid MTN phone number!"
+msgstr "ليس رقم هاتف MTN صالحًا!%(subdata)s"
+
+#: engage/account/urls.py:27
+msgid "Password changed successfully."
+msgstr "تم تغيير كلمة المرور بنجاح."
+
+#: engage/account/urls.py:41
+msgid ""
+"You entered your old password incorrectly multiple times! Please log in "
+"again to continue."
+msgstr ""
+"لقد أدخلت كلمة المرور الخاصة بك بطريقة خاطئة عدة مرات! الرجاء تسجيل الدخول من جديد للمتابعة"
+
+#: engage/account/validator.py:20
+#, python-format
+msgid "Password must contain at least %(min_length)d digit."
+msgstr "%(min_length)d يجب على كلمة السر ان تحتوي على ارقام"
+
+#: engage/account/validator.py:22
+#, python-format
+msgid "Password must contain at least %(min_length)d lower-case character."
+msgstr " على كلمة السر ان تحتوي على %(min_length)d احرف صغيرة "
+
+#: engage/account/validator.py:24
+#, python-format
+msgid "Password must contain at least %(min_length)d special character."
+msgstr " على كلمة السر ان تحتوي على %(min_length)d احرف خاصة"
+
+#: engage/account/validator.py:26
+#, python-format
+msgid "Password must contain at least %(min_length)d upper-case character."
+msgstr " على كلمة السر ان تحتوي على %(min_length)d احرف كبيرة "
+
+#: engage/account/validator.py:29
+msgid "Password cannot contain consecutive numbers."
+msgstr "لا يمكن لكلمة السر ان تحتوي على ارقام متتالية."
+
+#: engage/account/validator.py:32
+msgid ""
+"Password has been previously exposed in data breaches. Please choose another."
+msgstr "تعرضت كلمة السر لخروقات بيانات؛ الرجاء اختيار كلمة سر اخرى"
+
+#: engage/account/validator.py:35
+msgid ""
+"Your password must contain at lest one upper-case character, one lower-case "
+"character, one digit and one special character."
+msgstr ""
+"على كلمة السر ان تحتوي على الاقل على حرف كبير، حرف صغير، رقم واحد وحرف خاص"
+
+#: engage/account/views.py:205
+msgid "You have been locked out for "
+msgstr "لقد تم حظر دخولك "

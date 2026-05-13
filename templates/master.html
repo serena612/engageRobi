@@ -1,0 +1,2544 @@
+{% load i18n %}
+{% load static %}
+{% load big_number %}
+{% load countries %}
+{% load call_method %}
+{% load humanize %}
+{% get_countries as countries %}
+{% load l10n %}
+
+{{ my_date|localize }}
+{{ my_number|localize }}
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0XVDBF16H"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-C0XVDBF16H');
+    </script>
+
+    <link rel="icon" href="{% static 'img/favicon.png' %}">
+    {% block meta %}
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Engage App</title>
+    {% endblock %}
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{% static 'libs/bs4/bootstrap.min.css' %}">
+        <link rel=" stylesheet"
+              href="{% static 'css/all.min.css' %}"/>
+        <link rel="stylesheet" href="{% static 'libs/slick/slick.min.css' %}">
+        <link rel="stylesheet"
+              href="{% static 'libs/slick/slick-theme.min.css' %}">
+        <link rel="stylesheet" href="{% static 'css/sidebar.min.css' %}">
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+              rel="stylesheet"/>
+        <link rel="stylesheet"
+              href="{% static 'libs/videojs/video-js.min.css' %}">
+
+        <link rel="stylesheet" id="cssfile" href="{% static 'css/styles.css' %}?v=7">
+        <link rel="stylesheet" href="{% static 'css/mobile.css' %}?v=7">
+    {% endblock %}
+
+    {% block scripts %}
+        <script type="application/javascript"
+                src="{% static 'libs/moment.min.js' %}"></script>
+        <script type="application/javascript"
+                src="{% static 'libs/jquery-3.6.0.min.js' %}"></script>
+        <script type="application/javascript"
+                src="{% static 'libs/bs4/bootstrap.min.js' %}"></script>
+        <script type="application/javascript"
+                src="{% static 'libs/slick/slick.min.js' %}"></script>
+        <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+        <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script type="application/javascript"
+                src="{% static 'libs/videojs/video.min.js' %}"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-messaging-compat.js"></script>
+        <script src="{% static 'libs/jquery.cookie.min.js' %}"></script>
+        <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=6374daa41de3a500195a088f&product=inline-share-buttons' async='async'></script>
+        <script>
+            var serverTime = Math.floor(Date.parse("{% now 'c' %}") / 1000);
+            var xtoken = $.cookie("csrftoken");
+
+            
+            var is_authenticated = false;
+            var get_tournaments_url = '/api/tournaments/';
+            var get_list_tournaments = '/api/tournaments/get_tournaments';
+            var get_html5games_url = '/api/html5_games/';
+            var get_prizes_url = '/api/tournaments-prizes/';
+            var get_winners_url = '/api/winners/';
+            var post_contact_engage_url = "/api/contact/engage/";
+            var post_contact_support_url = "/api/contact/support/";
+            var get_tournament_participants = '{% url "tournament-get-participants" %}';
+            var set_game_account = "{% url 'set-game-account' %}";
+            var tournament_join = "{% url 'tournament-join' '$1' %}";
+            var sections_log = '/api/users/sections_log/sections_log/';
+            var lang_code = '{{ lang_code }}';
+            
+            var strNext = "{% translate 'Next' %}";
+            var strPrevious = "{% translate 'Previous' %}";
+ 
+
+            var something_wrong_try_later = "{% translate 'Something went wrong. Please try again later.'%}";
+
+            var upcomingstate = "{% translate 'Upcoming' %}";
+            var ongoingstate = "{% translate 'Ongoing' %}";
+            var previousstate = "{% translate 'Previous' %}"; 
+            
+            var winner_transl = {% blocktrans %}"winners" {% endblocktrans %};
+            var leisureGames_transl = {% blocktrans %}"Please login or register to Engage to be able to play leisure games, earn coins, and win multiple prizes" {% endblocktrans %};
+            var featuredGames_transl = {% blocktrans %}"Please login or register to Engage to be able to play featured games and win multiple prizes" {% endblocktrans %};
+            var joinNow_transl = {% blocktrans %}"Please login or register to Engage to be able to join tournaments and compete with others to earn many cash and other prizes" {% endblocktrans %};
+            var getBtn_transl = {% blocktrans %}"Please login or register to Engage to buy coins, increase your balance, and win multiple cash and other prizes" {% endblocktrans %};
+            var redeemGifts_transl = {% blocktrans %}"Please login or register to Engage to redeem gifts and win multiple cash and other prizes" {% endblocktrans %};
+            var join_now = {% blocktrans %}"JOIN NOW" {% endblocktrans %};
+            var pool_prize = {% blocktrans %}"POOL PRIZE WORTH" {% endblocktrans %};
+            var register = {% blocktrans %}"REGISTER" {% endblocktrans %};
+            var send_coins = {% blocktrans %}"Send Coins" {% endblocktrans %};
+            var unfriend = {% blocktrans %}"Unfriend" {% endblocktrans %};
+            var view = {% blocktrans %}"VIEW" {% endblocktrans %};
+            var upcoming = {% blocktrans %}"Upcoming" {% endblocktrans %};
+            var previous = {% blocktrans %}"Previous" {% endblocktrans %};
+            var ongoing = {% blocktrans %}"Ongoing" {% endblocktrans %};
+            var profile_join  = {% blocktrans %}"Join Tournaments and Win Cash Prizes!" {% endblocktrans %};
+            var profile_play  = {% blocktrans %}"Click Here and Enjoy" {% endblocktrans %};
+            var view_all = {% blocktrans %}"View All" {% endblocktrans %};
+            var valid_number = {% blocktrans %}"Please enter a valid MTN number (i.e 0xx xxx xxxxx or 234 xxx xxx xxxx" {% endblocktrans %};
+            var pincode_sent = {% blocktrans %}"A pin code has been sent to you. Please enter the pin code to proceed." {% endblocktrans %};
+            var already_exist = {% blocktrans %}"The mobile number you have provided already exists!" {% endblocktrans %};
+            var invalid = {% blocktrans %}"The number you have provided is invalid!" {% endblocktrans %};
+            var pincode_limit = {% blocktrans %}"The max allowed sent pin codes have been reached! Please try again tomorrow." {% endblocktrans %};
+            var connection_error = {% blocktrans %}"No connection available, please try again later." {% endblocktrans %};
+            var error = {% blocktrans %}"Something went wrong. Please try again later." {% endblocktrans %};
+
+            function openModal(index,param0,param1,param2){
+                
+                 var str="";var title="";var body="";
+				if(index==1){
+				 title='Congratulations';
+				 body='You have played and won the tournament ('+param0+'). You won ('+param1+').'
+				}
+				else if(index==2){
+				 title='Congratulations';
+				 body='You have played and won a prize in the tournament ('+param0+'). You won ('+param1+').'
+			 
+				}
+                else if(index==3){
+                    title='Congratulations';
+                    if(param0=="1")
+                    {
+                        str="a new sticker";
+                    }
+                    if(param1!=null && parseInt(param1) > 0){
+                        str=(str!="" ? str+" and " : " ")+ parseInt(param1)+ " coins";
+                    }
+                    if(str!=""){
+                    body='You have played in this tournament and earned '+str+'.'
+                    }else{
+                        title='Tournament Ended'
+                        body='Thank you for participating in this tournament!'
+                    }
+                   }
+                   else if(index==4){
+                    if (!is_complete_profile) {
+                        var now = new Date();
+                        var lastCheck = localStorage.getItem('last_profile_edit');
+                        $('#notifications-popup > .modal').removeClass('show');
+                        openEditProfileModal(); 
+                        //if (!lastCheck) {
+                        //   localStorage.setItem('last_profile_edit', now.toString())
+                        //   $('#notifications-popup > modal').removeClass('show');
+                        //     openEditProfileModal()
+                        // } else {
+                        //     const diffTime = Math.abs(now - new Date(lastCheck));
+                        //     var diffHours = diffTime / 1000 / 60 / 60;
+                        //     if (diffHours >= 24) {
+                        //         localStorage.setItem('last_profile_edit', now.toString())
+                        //         $('#notifications-popup > modal').removeClass('show');
+                        //         openEditProfileModal()
+                        //    }
+                        //} 
+                    } 
+                    return;
+                   }
+				if(index>0){
+				  $('#notifications-popup').find('.modal').modal('hide');
+				   var modal = $("#info-modal1");
+				   modal.find(".modal-title").html(title);
+				   modal.find(".info-box").html(body);
+                   var gougou = param2.split("/");
+				   if(param2!="-" && gougou[gougou.length-1]!="-")
+				   modal.find(".info-box").append('<img src="'+param2+'"  style="display:block;cursor:pointer;" />')
+				   modal.modal();
+				}
+				
+			   }
+            $(document).ready(function(){
+                var currentyear = new Date().getFullYear();
+                $('.currentyear').text(currentyear);
+            })
+           $(window).on('load', function() {
+    hashchanged();  
+});
+
+
+function hashchanged() {
+    
+    setTimeout(function(){
+    var hash = window.location.hash;
+    if($('.homsec').length!=0){
+        switch (hash) {
+            case "#home-tournaments":
+            
+                var c=$("#sec-3").offset().top;
+            
+        
+                $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#sec-3").offset().top-50,
+                    },
+                    c/1.35
+                );
+                $("#sec-3 a.tour-btn").click();
+                resetStar($('#hometournaments'));
+                break;
+
+            case "#home-games":
+                var i=$("#sec-3").offset().top;
+                $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#sec-3").offset().top-50,
+                    },
+                    i/1.35
+                );
+                $("#sec-3 a.games-btn").click();
+                resetStar($('#homegames'));
+                break;
+
+            case "#winners":
+                var w=$(".sec-3-1").offset().top;
+                    $([document.documentElement, document.body]).animate({
+                            scrollTop: $(".sec-3-1").offset().top-50,
+                        },
+                        w/1.35
+                    );
+                    
+           
+                    resetStar($('#li_winners'));
+                    
+                    break;
+        
+            case "#redeem-coins":
+                var t=$("#prizes_page").offset().top;
+                $("#prizes_page #coins").click();
+                // $([document.documentElement, document.body]).animate({
+                //         scrollTop: $("#prizes_page").offset().top-50,
+                //     },
+                //     t/1.35
+                // );
+            // resetStar($('#a-redeem'));
+                break;
+            
+            case"#tournament-prizes":
+                    //var t=$("#prizes_page").offset().top;
+                // $("#prizes_page #tournaments").click();
+                    // $([document.documentElement, document.body]).animate({
+                    //         scrollTop: $("#prizes_page").offset().top-50,
+                    //     },
+                    //     t/1.35
+                    // );
+                //  resetStar($('#a-prize'));
+                    break;
+            default:
+                if (hash.length > 1) {
+                    $("a[href='" + hash + "']").click();
+                }
+                break;
+        }
+    }
+    else{
+        switch (hash) {
+            case "#home-tournaments":
+                window.location.href='/home'+hash;
+                break;
+
+            case "#home-games":
+                window.location.href='/home'+hash;
+                break;
+
+            case "#winners":
+                var w=$(".sec-3-1").offset().top;
+                    $([document.documentElement, document.body]).animate({
+                            scrollTop: $(".sec-3-1").offset().top-50,
+                        },
+                        w/1.35
+                    );
+                    
+                
+                    resetStar($('#li_winners'));
+                    
+                    break;
+        
+            case "#redeem-coins":
+                var t=$("#prizes_page").offset().top;
+                $("#prizes_page #coins").click();
+                
+                break;
+            
+            case"#tournament-prizes":
+                    break;
+            default:
+                if (hash.length > 1) {
+                    $("a[href='" + hash + "']").click();
+                }
+                break;
+        }
+    }
+   },500);
+    $(window).trigger("resize");
+    
+  
+}
+            
+        </script>
+       
+        {% if user.is_authenticated %}
+            <script>
+                {% comment %} var firebaseConfig = {
+                    apiKey: "{{ fcm_config.apiKey }}",
+                    authDomain: "{{ fcm_config.authDomain }}",
+                    projectId: "{{ fcm_config.projectId }}",
+                    storageBucket: "{{ fcm_config.storageBucket }}",
+                    messagingSenderId: "{{ fcm_config.messagingSenderId }}",
+                    appId: "{{ fcm_config.appId }}",
+                    measurementId: "{{ fcm_config.measurementId }}",
+                }; {% endcomment %}
+                var firebaseConfig = {
+                    apiKey: "AIzaSyA0HHeMbJieI4Qp5tyxn765mk0IWllTCco",
+                    authDomain: "engageplaywin-ced7f.firebaseapp.com",
+                    projectId: "engageplaywin-ced7f",
+                    storageBucket: "engageplaywin-ced7f.appspot.com",
+                    messagingSenderId: "615474016768",
+                    appId: "1:615474016768:web:7cfa190a078416cc3a9ee5",
+                    measurementId: "G-4FTX1VRLYN"
+                  };
+                var user_subscription = '{{ user.subscription }}';
+
+
+
+                var profileData = {
+                    'avatar_id': {% if user.avatar %}'{{ user.avatar.id }}'{% else %}''{% endif %},
+                    'avatar_url': {% if user.avatar %}'{{ user.avatar.image.url }}'{% else %}''{% endif %},
+                    'nickname': '{{ user.nickname|default_if_none:"" }}',
+                    'email': '{{ user.email|default_if_none:"" }}',
+                    'birthdate_year': '{{ user.profile.birthdate|date:'Y' }}',
+                    'birthdate_month': '{{ user.profile.birthdate|date:'m' }}',
+                    'birthdate_day': '{{ user.profile.birthdate|date:'d' }}',
+                    'country': '{{ user.country }}',
+                    'gender': '{{ user.profile.gender }}',
+                    'residency': '{{ user.profile.residency }}'
+                }
+
+                setInterval(() => {
+                    serverTime++;
+                }, 1000);
+                var is_created_now = "{{ user.created.date }}";
+                var is_complete_profile = {{ user.is_complete_profile|yesno:"true,false" }};
+                var get_avatars_url = '/api/avatars/';
+                var send_coins_url = '/api/users/send_coins/';
+                var set_fav_friend_url = '/api/users/friends/set_favorite/';
+                var edit_profile_url = '/api/users/profile/';
+
+                var profile_mg = "{% static 'img/profile.png' %}";
+                var flag_img = "{% static 'img/usa.svg' %}";
+
+                var fcm_web_token_url = '{% url "fcm-set-web-token" %}';
+                is_authenticated = true;
+                var get_user_notifications_url = '{% url "fcm-get-user-notifications" %}'; 
+                var get_new_notifications_url = '{% url "fcm-get-new-notifications" %}';
+                var get_new_early_notifications_url = '{% url "fcm-get-new-early-notifications" %}';
+                var get_early_notifications_url = '{% url "fcm-get-early-notifications" %}';
+                var read_all_notifications_url = '{% url "fcm-read-all-notifications" %}';
+
+                var set_notification_status_url = '{% url "fcm-set-notification-status" %}';
+                var claim_gift_url = '{% url "fcm-claim-gift" %}';
+                var get_my_coins = '{% url "fcm-get-my-coins" %}';
+
+                var friends_list = '{% url "friendlist-list" %}';
+                var add_new_friend = '{% url "user-add-new-friend" "user_uid" %}';
+                var remove_friend = '{% url "user-remove-friend" "user_uid" %}';
+
+                var friends_list_accept = '{% url "friendlist-accept-friend-request" %}';
+                var friends_list_reject = '{% url "friendlist-reject-friend-request" %}';
+                var user_uid = '{{ user.uid }}'
+                var upgrade_subscription = "{% url 'user-upgrade-subscription' 'user_uid' %}";
+                var check_user_status = "{% url 'user-check-userstatus' 'user_uid' %}"; 
+                var update_log = "{% url 'user-update-log' 'user_uid' %}"; 
+                var check_usercoin = "{% url 'user-check-usercoin' 'user_uid' %}"; 
+                var unsubscribe_api = "{% url 'user-unsubscribe-api' 'user_uid' %}";
+                var featured_game_retrieve =  '/api/featured_games/';
+                var update_go_premium_flag = "{% url 'user-update-go-premium-flag' 'user_uid' %}"
+                var leaderboard_results = "{% url 'user-leaderboard-results' 'user_uid' %}";
+                
+            </script>
+            <script type="application/javascript"
+                src="{% static 'js/fcm.js' %}"></script>
+        {% endif %}
+        {% if user.subscription == "free" or not user.is_billed %}
+                  <script type="text/javascript" src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+                  <script src="{% static 'js/ads2.js' %}"></script> 
+                  
+        {% endif %}
+        <script type="application/javascript"
+                src="{% static 'js/scripts.js' %}?v=6"></script>
+        <script type="application/javascript"
+                src="{% static 'js/forms.js' %}?v=6"></script>
+        <script type="application/javascript"
+                src="{% static 'js/api.js' %}?v=7"></script>
+    {% endblock %}
+
+    <style type="text/css">
+        @media screen and (orientation:portrait)
+        {
+            .rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev,
+            .fruit_slasher .rotate_dev, #game-fullscreen-modal .fruit_slasher #rtdev.rotate_dev,
+            .fishing_frenzy .rotate_dev, #game-fullscreen-modal .fishing_frenzy #rtdev.rotate_dev{
+                display: block!important;                
+            }
+             .speed_racer .rotate_dev, #game-fullscreen-modal .speed_racer #rtdev.rotate_dev,
+            .sliding_bricks .rotate_dev, #game-fullscreen-modal .sliding_bricks #rtdev.rotate_dev,
+            .ski_rush .rotate_dev, #game-fullscreen-modal .ski_rush #rtdev.rotate_dev,
+            .reversi .rotate_dev, #game-fullscreen-modal .reversi #rtdev.rotate_dev,
+            .pac_maker .rotate_dev, #game-fullscreen-modal .pac_maker #rtdev.rotate_dev,
+            .kickups .rotate_dev, #game-fullscreen-modal .kickups #rtdev.rotate_dev,
+            .galactic_war .rotate_dev, #game-fullscreen-modal .galactic_war #rtdev.rotate_dev,
+            .fruit_matching .rotate_dev, #game-fullscreen-modal .fruit_matching #rtdev.rotate_dev,
+            .driver_highway .rotate_dev, #game-fullscreen-modal .driver_highway #rtdev.rotate_dev,
+            .ultimate_boxing .rotate_dev, #game-fullscreen-modal .ultimate_boxing #rtdev.rotate_dev,
+             .the_running_champion .rotate_dev, #game-fullscreen-modal .the_running_champion #rtdev.rotate_dev,
+             .tetris_cube .rotate_dev, #game-fullscreen-modal .tetris_cube #rtdev.rotate_dev,
+             .shot_pong .rotate_dev, #game-fullscreen-modal .shot_pong #rtdev.rotate_dev,
+             .retro_speed .rotate_dev, #game-fullscreen-modal .retro_speed #rtdev.rotate_dev,
+             .racing_game_challenge .rotate_dev, #game-fullscreen-modal .racing_game_challenge #rtdev.rotate_dev,
+             .pocket_jump .rotate_dev, #game-fullscreen-modal .pocket_jump #rtdev.rotate_dev,
+             .jump_red_square .rotate_dev, #game-fullscreen-modal .jump_red_square #rtdev.rotate_dev,
+             .jump_box_hero .rotate_dev, #game-fullscreen-modal .jump_box_hero #rtdev.rotate_dev,
+             .go_to_dot .rotate_dev, #game-fullscreen-modal .go_to_dot #rtdev.rotate_dev,
+             .flaying_triangle .rotate_dev, #game-fullscreen-modal .flaying_triangle #rtdev.rotate_dev,
+             .falling_dots .rotate_dev, #game-fullscreen-modal .falling_dots #rtdev.rotate_dev,
+             .spect .rotate_dev, #game-fullscreen-modal .spect #rtdev.rotate_dev,
+             .jumper_frog .rotate_dev, #game-fullscreen-modal .jumper_frog #rtdev.rotate_dev,
+             .drive_your_car .rotate_dev, #game-fullscreen-modal .drive_your_car #rtdev.rotate_dev,
+             .brick_out .rotate_dev, #game-fullscreen-modal .brick_out #rtdev.rotate_dev,
+             .american_football_kicks .rotate_dev, #game-fullscreen-modal .american_football_kicks #rtdev.rotate_dev{
+                display: none!important; 
+            }
+        }
+        @media screen and (orientation:landscape)
+        {
+            .rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev{
+                display: none!important;
+            }
+        }
+
+         /*iPhone X*/
+         @media only screen 
+    and (device-width : 375px) 
+    and (device-height : 812px) 
+    and (-webkit-device-pixel-ratio : 3) { 
+        #mainContainer, #adContainer, #game-fullscreen-modal #adContainer iframe{
+          
+           z-index:999999999999999999999!important;
+           position:fixed!important;
+           top:42px;
+           left:0px;
+           width:100vw;
+            height: 100vh;
+        }
+    }
+    
+    /*iPhone 8*/
+    @media only screen 
+    and (device-width : 375px) 
+    and (device-height : 667px) 
+    and (-webkit-device-pixel-ratio : 2) { 
+     #mainContainer, #adContainer, #game-fullscreen-modal #adContainer iframe{
+             z-index:999999999999999999999!important;
+           position:fixed!important;
+           top:42px;
+           left:0px;
+           width:100vw;
+            height: 100vh;
+        }
+    }
+    
+    /*iPhone 8 Plus*/
+    @media only screen 
+    and (device-width : 414px) 
+    and (device-height : 736px) 
+    and (-webkit-device-pixel-ratio : 3) { 
+     #mainContainer, #adContainer, #game-fullscreen-modal #adContainer iframe{
+            z-index:999999999999999999999!important;
+           position:fixed!important;
+           top:42px;
+           left:0px;
+           width:100vw;
+            height: 100vh;
+        }
+    }
+ 
+	.rotate_dev {
+       position: fixed;
+    top: 42px;
+    left: 0px;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.rotate_device{
+    color: #FFF;
+    font-size: 1.3rem;
+    text-align: center;
+    position: absolute;
+    /* top:25vh; */
+    top: 40vh;
+    left: 0px;
+    width: 100vw;
+}
+
+
+    @media screen and (orientation:portrait)
+        {
+            .rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev *{
+                display: block!important;               
+            }
+          
+        }
+
+        @media screen and (orientation:landscape)
+        {
+            .rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev, #game-fullscreen-modal #rtdev.rotate_dev *{
+                display: none!important;
+            }
+            .info_box iframe .orientation-msg-container{ display:none!important; }
+        }
+	
+    
+    </style>
+</head>
+
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-C0XVDBF16H"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <form action="" method="POST" target="_blank" style="display:none;" id = "formgameid" name = "formgameid">
+        <input type="hidden" id="m" name="m" value="{{encrypted_data}}"/>
+        <input type="hidden" id="g" name="g"/>
+        <input type="hidden" id="t" name="t"/>
+        <input type="submit" id="btn-form-submit"/>
+    </form>
+
+<nav class="hih">
+    <div class="top-nav">
+        <div class="row">
+            {% block header %}
+                <div class="col-md-6">
+                    <div class="left">
+                        <button id="open-left" class="nav-toggle"><img
+                                src="{% static 'img/bars.svg' %}" alt="">
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+                    {% if user.avatar %} 
+                    <div class="right r-nav loguser"> 
+                    {% else %}
+                    <div class="right r-nav">
+                        {%endif%}                        
+                        <form action="#" class="search-box" id="searchb"
+                              style="display: none;">
+                            <select name="option" id="nav-search-select">
+                                <option value="users">Users</option>
+                                <option value="tournaments">{% translate 'Tournaments' %}</option>
+                                <option value="games">Games</option>  
+                            </select>
+                            <input name="search" type="text"
+                                   placeholder="Search"/>
+                            <button disabled type="submit"><i
+                                    class="fas fa-angle-right"></i></button>
+                            <button type="button" class="close-btn"><i
+                                    class="fas fa-times"></i></button>
+
+                            <div class="results-box">
+                                <ul>
+
+                                </ul>
+                            </div>
+                        </form>
+                        {% if user.avatar %}
+                        <a class="raw-btn search-btn loguser" href="">
+                            <div class="fas fa-search"></div>
+                        </a>
+                        {% else %}
+                        <a class="raw-btn search-btn" href="">
+                            <div class="fas fa-search"></div>
+                        </a>
+
+                        {% endif %}
+                        {% if not user.is_authenticated %}
+                            <a href="" data-toggle="modal"
+                               data-target="#login-modal">
+                            <span>
+                                <i class="far fa-user-circle"></i> {% translate 'LOGIN / SIGNUP' %}
+                            </span>
+                            </a>
+                        {% else %}
+                            <a class="nav-my-profile"
+                               href="{% url 'profile' %}">
+                                <i class="far fa-user-circle"></i>
+                                <span>{% translate 'My Profile' %}</span>
+                            </a>
+
+                            <div class="n-nav notification-dropdown">
+                                <span class="notification-btn">
+                                    <span><i style="font-size: 18px;"
+                                             class="fas fa-bell"></i></span>
+                                {% if notifications > 0 %}         
+                                    <span class="badge badge-pill" style='background:#951313'
+
+
+
+                                          id="notifications-count">{{ notifications }}</span> 
+                                {% else %}  
+                                    <span class="badge badge-pill" 
+                                          id="notifications-count">{{ notifications }}</span>
+                                {% endif %}             
+                                </span>
+
+                                <div class="notification-drop">
+                                    <div class="heading">
+                                        <h4>{% translate 'Notifications' %}</h4>
+                                        <div class="rall">Read All</div>
+                                        <div class="rall" >Read All</div>
+                                    </div>
+
+                                    <ul id="notification-list"
+                                        style="min-height: 200px;">
+                                        <div class="d-flex flex-row justify-content-center align-items-center align-content-center"
+                                             style="height: 200px;">
+                                            <div class="align-self-center spinner-grow text-dark"
+                                                 role="status"></div>
+                                        </div>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <a href="/prizes#redeem-coins" class="n-nav p-0">
+                                <span>
+                                    <img src="{% static 'img/engage-coin.png' %}"
+                                         height="20" alt="">
+                                    <span class="badge badge-pill user-coins"
+                                          id="user-coins">{{ user.coins|intcomma }}</span>
+                                    <span id="actual-user-coins" style="display: none">{{ user.coins }}</span>
+                                </span>
+                            </a>
+
+                            <div id="notifications-popup">
+
+                            </div>
+                        {% endif %}
+ 
+ 
+                          <!-- <select id="ddlLaguage" style="display: block!important;" onchange="changeLanguage()">
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                        </select>   -->
+
+                        <form action="{% url 'set_language' %}" method="post">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ redirect_to }}" />
+                    
+                            <select class="selectpicker" id="ddlLaguage" name="language" style="width: auto; position: relative; top:13px;" onchange="this.form.submit();$('body').css('visibility','hidden');changeLanguage();">
+                              {% get_current_language as LANGUAGE_CODE %}
+                              {% get_available_languages as LANGUAGES %}
+                              {% get_language_info_list for LANGUAGES as languages %}
+                              {% for language in languages %}
+                    
+                                  <option
+                                    value="{{ language.code }}"
+                                    {% if language.code == LANGUAGE_CODE %} selected="selected"{% endif %}
+                                    data-content='<img src="/static/images/flags/{{ language.code }}.gif"></span>
+                                    <span style="display:inline-block; width:100px; padding-left: 10px; text-shadow:none">
+                                      {{ language.name_local }}
+                                     </span>'>
+                                    {{ language.name_local }}
+                                  </option>
+                    
+                              {% endfor %}
+                            </select>
+                            <!-- <label>{{ LANGUAGE_CODE }}</label> -->
+                        </form>
+
+ 
+ 
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+    {% block menu %}
+        <div class="midlle">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="{% url 'home' %}" class="logonew">
+                        <img src="{% static 'img/top-logo.png' %}" alt="logo">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'img/asset1.gif' %}" alt="logo">
+            </div>
+        </div>
+
+            <a class="user_profile_pic top_profile_pic" href="{% url 'profile' %}">
+                {% if user.avatar %}
+                <img src="{{ user.avatar.image.url }}" alt="" border="0"  >           
+            {% endif %}
+            </a>
+
+        </div>
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a id="hometournaments" href="/home#home-tournaments">{% translate 'TOURNAMENTS' %}
+                        {% if user.is_authenticated%}
+                        <i>{% translate '*' %}</i>
+                        {% endif%}
+                    </a>
+                </li>
+                <li>
+                    <a id="homegames" href="/home#home-games">{% translate 'GAMES' %}
+                        {% if user.is_authenticated %}
+                        <i>{% translate '*' %}</i>
+                        {% endif%}
+                    </a>
+                </li>
+                <li>
+                    <a href="/prizes#tournament-prizes" id="a-prize">{% translate 'PRIZES' %}
+                        {% if user.is_authenticated %}
+                        <i>{% translate '*' %}</i>
+                        {% endif%}
+                    </a>
+                </li>
+                <li>
+                    <a href="/prizes#redeem-coins" id="a-redeem">{% translate 'REDEEM' %}
+                        {% if user.is_authenticated %}
+                        <i>{% translate '*' %}</i>
+                        {% endif%}
+                    </a>
+                </li>
+                <li>
+                    <a id='a-winner' href='/winners'>{% translate 'WINNERS' %}
+                        {% if user.is_authenticated %}
+                        <i>{% translate '*' %}</i>
+                        {% endif%}
+                    </a>
+                </li>
+                {% if user.is_authenticated and user.subscription == "free"%}
+                <li>
+                    <a  class="li_go_premium">{% translate 'GO PREMIUM' %}
+                        <i class="fa fa-solid fa-crown" style="color: #feb930!important;position: absolute;background: transparent;font-size: 18px;top: 19px;left: 10px;display:block;"></i>
+                        
+                    </a>
+                </li>
+                {% endif %}
+                
+            </ul>
+        </div>
+    {% endblock %}
+</nav>
+
+<aside class="sidebar" id="sidebar">
+    <i class="fa fa-times" id="sidebar-close" onclick="closeSideMenu()" ></i>  
+    <div class="content">
+        <a class="sidebar-brand" href="{% url 'home' %}">
+            <img src="{% static 'img/top-logo.png' %}" width="70"
+                 alt="">
+        </a>
+        <ul class="s-menu">
+            <li>
+                <a id="hometournaments"
+                   href="/home#home-tournaments">{% translate 'TOURNAMENTS' %}</a>
+            </li>
+            <li>
+                <a id="homegames" href="/home#home-games">{% translate 'GAMES' %}</a>
+            </li>
+            <li>
+                <a id="a-prize" href="{% url 'prizes' %}" >{% translate 'PRIZES' %}</a>
+            </li>
+            <li>
+                <a href="/prizes#redeem-coins" id="a-redeem">{% translate 'REDEEM' %}</a>
+            </li>
+            <li>
+                <a href='/winners' id="li_winners">{% translate 'WINNERS' %}</a>
+            </li>
+            {% if user.is_authenticated and user.subscription == "free"%}
+            <li>
+                <a class="li_go_premium" id="li_go_premium">
+                
+                <i class="fa fa-solid fa-crown" style="color: #feb930!important;position: absolute;background: transparent;font-size: 18px;top: 11px;left: 14px;display:block;"></i>{% translate 'GO PREMIUM' %}</a>
+                
+            </li>
+            {% endif %}
+        </ul>
+
+        {% if user.avatar %}
+        <a class="profile_bande" href="{% url 'profile' %}">
+                 <div class="user_profile_pic">
+                    <img src="{{ user.avatar.image.url }}" alt="" border="0"  >
+                 </div>
+                 <div class="username_prof">
+                        <div style="color:#FFF; font-size: inherit;">{% translate 'MY PROFILE' %}</div>
+                        <div style="color: #951313; font-size: 14px;">{{ user.nickname|default_if_none:"" }} </div>
+                 </div>
+        </a>
+        {% endif %}
+    </div>
+</aside>
+
+{% block top_section %}
+{% endblock %}
+
+{% block content %}
+{% endblock %}
+
+{% block footer %}
+    <footer>
+        <div class="row footer-top">
+            <div class="col-md-3 p-0">
+                <div class="brand">
+                    <img src="{% static 'img/bottom-logo.png' %}" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <div class="row">
+                <div class="col-md-3 left">
+                    <p>© <span class="currentyear"></span>&nbsp; Engage</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="middle">
+                        <li>
+                            {% comment %} <a href="{% url 'faq' %}">{% translate 'FAQs' %}</a> {% endcomment %}
+                            <a data-toggle="modal"
+                            data-target="#faq-modal">{% translate 'FAQs' %}</a>
+                        </li>
+                        <li>
+                            {% comment %} <a href="{% url 'terms' %}">{% translate 'Terms & Conditions' %}</a> {% endcomment %}
+                            <a data-toggle="modal"
+                            data-target="#terms-modal">{% translate 'Terms & Conditions' %}</a>
+                        </li>
+                        <li>
+                            {% comment %} <a href="{% url 'about' %}">{% translate 'About' %}</a> {% endcomment %}
+                            <a data-toggle="modal"
+                            data-target="#about-modal">{% translate 'About' %}</a> 
+                        </li>
+                        <li>
+                            <a data-toggle="modal" data-target="#contact-modal"
+                               href="#contact-modal">{% translate 'Contact Engage' %}</a>
+                        </li>
+                        <li>
+                            <a data-toggle="modal" data-target="#support-modal"
+                               href="#support-modal">{% translate 'Support' %}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 right">
+                    <hr style="opacity: 1!important; margin: 56px 20px 10px!important; background-color: #2C2F36!important"/>
+                    <div class="smedias" style="margin: 0px 20px;padding-top: 20px;">
+                        <a href="https://www.facebook.com/engagerobi/" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 18px;padding: 0px;cursor: pointer;"><img src="{% static 'img/facebook.png' %}" border="0" style="width: 32px;" /></a>
+                        <a href="https://www.instagram.com/engagerobi/" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 33px;padding: 0px;cursor: pointer;"><img src="{% static 'img/instagram.png' %}" border="0" style="width: 32px;" /></a>
+                        <a href="https://www.youtube.com/@Engage_robi" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/youtube.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                        <a href="https://www.tiktok.com/@engage_robi?lang=en" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/tiktok.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                        <a href="https://discord.gg/wmqxkAuR" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/discord.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                        <a href="https://twitter.com/Engage_robi" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/twitter-x.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                        <a href="https://www.twitch.tv/engage_robi" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/twitch.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                        <a href="https://chat.whatsapp.com/D26pvLVsiVw6FwEROgdjoj" target="_blank" style="display:block;float:left;margin: 0px 7px 0px 39px;padding: 0px;cursor: pointer;"><img src="{% static 'img/whatsapp.png' %}" border="0" style="width: 39px;margin-top:3px" /></a>
+                    </div>
+
+                    <!-- <div class="social">
+                        <a href=""><i class="fab fa-youtube"></i></a>
+                        <a href=""><i class="fab fa-twitch"></i></a>
+                        <a href=""><i class="fab fa-twitter"></i></a>
+                        <a href=""><i class="fab fa-facebook-f"></i></a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block social_icons %}
+    <!-- <div class="social-fixed" style="z-index: 1200">
+        <ul>
+            <li>
+                <a href="" style="background: #4469b0;">
+                    <span class=" fab fa-facebook-f"></span>
+                </a>
+            </li>
+            <li>
+                <a href="" style="background: #5aadec;">
+                    <span class=" fab fa-twitter"></span>
+                </a>
+            </li>
+            <li>
+                <a href="" style="background: #6441a5;">
+                    <span class=" fab fa-twitch"></span>
+                </a>
+            </li>
+            <li>
+                <a href="" style="background: #ca262f;">
+                    <span class=" fab fa-youtube"></span>
+                </a>
+            </li>
+        </ul>
+    </div> -->
+{% endblock %}
+
+{% block modals %}
+    {% if not user.is_authenticated %}
+        <div id="login-modal" class="modal fade">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="close-box">
+                        <a data-dismiss="modal" href=""><i
+                                class="fas fa-times"></i></a>
+                    </div>
+                    <div class="modal-header">
+                        <h3>{% translate 'LOGIN' %}</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p class="message"></p>
+                        <form method="post" class="login-form">
+                            {% csrf_token %}
+                            <div class="row text-center">
+                                <div class="col-md-12 mb-3">
+                                    <input type="text" step="1" class="input1"
+                                           name="phone_number"
+                                           placeholder="{% translate 'Enter Robi/Airtel Number' %}" autocomplete="off"
+                                           required>
+                                    <div class="text-right">
+                                        <button type="submit" class="btn3">
+                                            {% translate 'Next' %}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <p>{% translate 'Don’t have an account?'%} <a
+                                            class="go-to-register-btn"
+                                            href="/register">{% translate 'Register!' %}</a>
+                                    </p>
+
+                                    <br>
+                                    <div class=" text-center text-color-4-light font-weight-bold"
+                                         style="font-size: .9rem; color: red">
+                                        <span class="response-msg"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <form class="login-otp-form" style="display: none;">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <input class="input1" required
+                                           name="code" step="1"
+                                           placeholder="{% translate 'Enter 6 Digits Code' %}" autocomplete="off">
+
+                                        <div class="previous_btn">
+                                        <a style="text-decoration: underline;cursor: pointer;" onclick="$('.login-otp-form').fadeOut(function(){ $('.login-otp-form').hide(); $('.login-form').show() })">
+                                            {% translate 'Change Number' %}
+                                        </a>
+                                        </div>      
+                                        <div class="text-right" style="margin-top: -24px;">
+                                            <button type="submit" class="btn3">
+                                                {% translate 'Next' %}
+                                            </button>
+                                        </div>  
+
+                                        <!-- <div class="previous_btn">
+                                            <button type="button" class="btn3" onclick="$('.login-otp-form').fadeOut(function(){ $('.login-otp-form').hide(); $('.login-form').show() })">
+                                                {% translate 'Change Number' %}
+                                            </button>
+                                        </div>
+                                        <div class="text-right" style="margin-top: -44px;">
+                                            <button type="submit" class="btn3" style="float:right!important">
+                                                {% translate 'Next' %}
+                                            </button>
+                                        </div> -->
+
+                                    <br>
+                                    <div class=" text-center text-color-4-light font-weight-bold"
+                                         style="font-size: .9rem; color: red">
+                                        <span class="response-msg"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="wait-modal" data-target="#wait-modal" class="modal fade" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <!-- <div class="close-box">
+                        <a data-dismiss="modal" href=""><i
+                                class="fas fa-times"></i></a>
+                    </div> -->
+                    <!-- <div class="modal-header">
+                        <h3>{% translate 'Please wait for confirmation' %}</h3>
+                    </div> -->
+                    <div class="modal-body text-center" id="waitmodalcontent">
+                        <div class="preload justify-content-center">
+                            <img src="{% static 'img/preloader.svg' %}" />
+                            <!-- <div class="d-none counter " style="font-size: 36px;">45</div> -->
+                    </div>
+                        <div class="msg d-none">
+                            <div class="msg-bd error-bd d-none">                                
+                                <img src="{% static 'img/close.png' %}" class="img-bd errico"  />
+                                <div class="tit"></div>
+                                <!-- <div class="desc errdesc">Something went wrong, Try again!</div> -->
+                            </div>
+                            <div class="msg-bd success-bd d-none">                                
+                                <img src="{% static 'img/check.png' %}" class="img-bd"  />
+                                <div class="tit"></div>
+                                <!-- <div class="desc sucdesc">Subscription Success !</div> -->
+                            </div>
+                            <div class="desc">{% translate 'Loading...' %}</div>
+
+                            <button id="subscribeRetry" class="btn btn-primary" onclick="document.location.reload(true);">
+                                <span class="" data-target="#sub" id="subSubscribe" role="status" aria-hidden="true">OK</span>
+                            </button>
+                            <button id="subscribeClose" class="btn btn-primary d-none" data-dismiss="modal">
+                                <span class="" data-target="#sub" id="subSubscribeClose" role="status" aria-hidden="true">{% translate 'Close' %}</span>
+                            </button>
+                        </div>                       
+                        <div class="please_wait" style="padding-top:20px;padding-bottom:30px;">{% translate 'Please wait while we process your request...' %}</div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if user_id %}
+        <script>
+            //$("#wait-modal .preload").removeClass("d-none");            
+           // $("#wait-modal .img-bd").addClass("d-none");
+            //$("#wait-modal .msg-bd.error-bd").removeClass("d-none");
+            //$("#wait-modal #subSubscribe").html('Retry');
+            //$("#wait-modal .msg-bd .desc").html("Text goes here");
+
+            $('#wait-modal').modal("show");
+            get_wait_modal();
+        </script>
+        {% endif %}
+    {% endif %}
+
+    <div id="contact-modal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="close-box" onclick="$('#contact-modal').find('iframe').remove();$('#contact-modal').removeClass('show');$('#contact-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                    <img src="{% static 'img/bgclose.png' %}"
+                                             height="40" alt="" style="position:absolute;top:0;left:0;">
+                    <a data-dismiss="modal" style="" >
+                        <i class="fas fa-times" style="color:#fff;"></i></a>
+                </div>
+                <div class="modal-header">
+                    <h3>{% translate 'CONTACT ENGAGE' %}</h3>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-box" id="contact-form"
+                          method="POST">
+                        {% csrf_token %}
+                        <div class="alert alert-danger error-msg"
+                             style="display: none;"></div>
+                        <div class="alert alert-success success-msg"
+                             style="display: none;"></div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input name="name" type="text"
+                                       class="input1 mb-3"
+                                       placeholder="Name" required>
+                                <input name="phone_number" type="number"
+                                       class="input1 mb-3"
+                                       placeholder="Phone Number" required>
+                                <select name="country" class="input1 mb-3"
+                                        required>
+                                    <option value="" disabled selected hidden>
+                                        Country
+                                    </option>
+                                    <option value="AF">Afghanistan</option>
+                                    <option value="AX">Åland Islands</option>
+                                    <option value="AL">Albania</option>
+                                    <option value="DZ">Algeria</option>
+                                    <option value="AS">American Samoa</option>
+                                    <option value="AD">Andorra</option>
+                                    <option value="AO">Angola</option>
+                                    <option value="AI">Anguilla</option>
+                                    <option value="AQ">Antarctica</option>
+                                    <option value="AG">Antigua and Barbuda
+                                    </option>
+                                    <option value="AR">Argentina</option>
+                                    <option value="AM">Armenia</option>
+                                    <option value="AW">Aruba</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="AT">Austria</option>
+                                    <option value="AZ">Azerbaijan</option>
+                                    <option value="BS">Bahamas (the)</option>
+                                    <option value="BH">Bahrain</option>
+                                    <option value="BD">Bangladesh</option>
+                                    <option value="BB">Barbados</option>
+                                    <option value="BY">Belarus</option>
+                                    <option value="BE">Belgium</option>
+                                    <option value="BZ">Belize</option>
+                                    <option value="BJ">Benin</option>
+                                    <option value="BM">Bermuda</option>
+                                    <option value="BT">Bhutan</option>
+                                    <option value="BO">Bolivia</option>
+                                    <option value="BQ">Bonaire, Sint Eustatius
+                                        and Saba
+                                    </option>
+                                    <option value="BA">Bosnia and Herzegovina
+                                    </option>
+                                    <option value="BW">Botswana</option>
+                                    <option value="BV">Bouvet Island</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="IO">British Indian Ocean
+                                        Territory (the)
+                                    </option>
+                                    <option value="BN">Brunei Darussalam
+                                    </option>
+                                    <option value="BG">Bulgaria</option>
+                                    <option value="BF">Burkina Faso</option>
+                                    <option value="BI">Burundi</option>
+                                    <option value="CV">Cabo Verde</option>
+                                    <option value="KH">Cambodia</option>
+                                    <option value="CM">Cameroon</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="KY">Cayman Islands (the)
+                                    </option>
+                                    <option value="CF">Central African Republic
+                                        (the)
+                                    </option>
+                                    <option value="TD">Chad</option>
+                                    <option value="CL">Chile</option>
+                                    <option value="CN">China</option>
+                                    <option value="CX">Christmas Island</option>
+                                    <option value="CC">Cocos (Keeling) Islands
+                                        (the)
+                                    </option>
+                                    <option value="CO">Colombia</option>
+                                    <option value="KM">Comoros (the)</option>
+                                    <option value="CD">Congo (the Democratic
+                                        Republic of the)
+                                    </option>
+                                    <option value="CG">Congo (the)</option>
+                                    <option value="CK">Cook Islands (the)
+                                    </option>
+                                    <option value="CR">Costa Rica</option>
+                                    <option value="HR">Croatia</option>
+                                    <option value="CU">Cuba</option>
+                                    <option value="CW">Curaçao</option>
+                                    <option value="CY">Cyprus</option>
+                                    <option value="CZ">Czechia</option>
+                                    <option value="CI">Côte d'Ivoire</option>
+                                    <option value="DK">Denmark</option>
+                                    <option value="DJ">Djibouti</option>
+                                    <option value="DM">Dominica</option>
+                                    <option value="DO">Dominican Republic
+                                        (the)
+                                    </option>
+                                    <option value="EC">Ecuador</option>
+                                    <option value="EG">Egypt</option>
+                                    <option value="SV">El Salvador</option>
+                                    <option value="GQ">Equatorial Guinea
+                                    </option>
+                                    <option value="ER">Eritrea</option>
+                                    <option value="EE">Estonia</option>
+                                    <option value="SZ">Eswatini</option>
+                                    <option value="ET">Ethiopia</option>
+                                    <option value="FK">Falkland Islands (the)
+                                        [Malvinas]
+                                    </option>
+                                    <option value="FO">Faroe Islands (the)
+                                    </option>
+                                    <option value="FJ">Fiji</option>
+                                    <option value="FI">Finland</option>
+                                    <option value="FR">France</option>
+                                    <option value="GF">French Guiana</option>
+                                    <option value="PF">French Polynesia</option>
+                                    <option value="TF">French Southern
+                                        Territories (the)
+                                    </option>
+                                    <option value="GA">Gabon</option>
+                                    <option value="GM">Gambia (the)</option>
+                                    <option value="GE">Georgia</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="GH">Ghana</option>
+                                    <option value="GI">Gibraltar</option>
+                                    <option value="GR">Greece</option>
+                                    <option value="GL">Greenland</option>
+                                    <option value="GD">Grenada</option>
+                                    <option value="GP">Guadeloupe</option>
+                                    <option value="GU">Guam</option>
+                                    <option value="GT">Guatemala</option>
+                                    <option value="GG">Guernsey</option>
+                                    <option value="GN">Guinea</option>
+                                    <option value="GW">Guinea-Bissau</option>
+                                    <option value="GY">Guyana</option>
+                                    <option value="HT">Haiti</option>
+                                    <option value="HM">Heard Island and McDonald
+                                        Islands
+                                    </option>
+                                    <option value="VA">Holy See (the)</option>
+                                    <option value="HN">Honduras</option>
+                                    <option value="HK">Hong Kong</option>
+                                    <option value="HU">Hungary</option>
+                                    <option value="IS">Iceland</option>
+                                    <option value="IN">India</option>
+                                    <option value="ID">Indonesia</option>
+                                    <option value="IR">Iran (Islamic Republic
+                                        of)
+                                    </option>
+                                    <option value="IQ">Iraq</option>
+                                    <option value="IE">Ireland</option>
+                                    <option value="IM">Isle of Man</option>
+                                    <option value="IL">Israel</option>
+                                    <option value="IT">Italy</option>
+                                    <option value="JM">Jamaica</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="JE">Jersey</option>
+                                    <option value="JO">Jordan</option>
+                                    <option value="KZ">Kazakhstan</option>
+                                    <option value="KE">Kenya</option>
+                                    <option value="KI">Kiribati</option>
+                                    <option value="KP">Korea (the Democratic
+                                        People's Republic of)
+                                    </option>
+                                    <option value="KR">Korea (the Republic of)
+                                    </option>
+                                    <option value="KW">Kuwait</option>
+                                    <option value="KG">Kyrgyzstan</option>
+                                    <option value="LA">Lao People's Democratic
+                                        Republic (the)
+                                    </option>
+                                    <option value="LV">Latvia</option>
+                                    <option value="LB">Lebanon</option>
+                                    <option value="LS">Lesotho</option>
+                                    <option value="LR">Liberia</option>
+                                    <option value="LY">Libya</option>
+                                    <option value="LI">Liechtenstein</option>
+                                    <option value="LT">Lithuania</option>
+                                    <option value="LU">Luxembourg</option>
+                                    <option value="MO">Macao</option>
+                                    <option value="MG">Madagascar</option>
+                                    <option value="MW">Malawi</option>
+                                    <option value="MY">Malaysia</option>
+                                    <option value="MV">Maldives</option>
+                                    <option value="ML">Mali</option>
+                                    <option value="MT">Malta</option>
+                                    <option value="MH">Marshall Islands (the)
+                                    </option>
+                                    <option value="MQ">Martinique</option>
+                                    <option value="MR">Mauritania</option>
+                                    <option value="MU">Mauritius</option>
+                                    <option value="YT">Mayotte</option>
+                                    <option value="MX">Mexico</option>
+                                    <option value="FM">Micronesia (Federated
+                                        States of)
+                                    </option>
+                                    <option value="MD">Moldova (the Republic
+                                        of)
+                                    </option>
+                                    <option value="MC">Monaco</option>
+                                    <option value="MN">Mongolia</option>
+                                    <option value="ME">Montenegro</option>
+                                    <option value="MS">Montserrat</option>
+                                    <option value="MA">Morocco</option>
+                                    <option value="MZ">Mozambique</option>
+                                    <option value="MM">Myanmar</option>
+                                    <option value="NA">Namibia</option>
+                                    <option value="NR">Nauru</option>
+                                    <option value="NP">Nepal</option>
+                                    <option value="NL">Netherlands (the)
+                                    </option>
+                                    <option value="NC">New Caledonia</option>
+                                    <option value="NZ">New Zealand</option>
+                                    <option value="NI">Nicaragua</option>
+                                    <option value="NE">Niger (the)</option>
+                                    <option value="NG">Nigeria</option>
+                                    <option value="NU">Niue</option>
+                                    <option value="NF">Norfolk Island</option>
+                                    <option value="MP">Northern Mariana Islands
+                                        (the)
+                                    </option>
+                                    <option value="NO">Norway</option>
+                                    <option value="OM">Oman</option>
+                                    <option value="PK">Pakistan</option>
+                                    <option value="PW">Palau</option>
+                                    <option value="PS">Palestine, State of
+                                    </option>
+                                    <option value="PA">Panama</option>
+                                    <option value="PG">Papua New Guinea</option>
+                                    <option value="PY">Paraguay</option>
+                                    <option value="PE">Peru</option>
+                                    <option value="PH">Philippines (the)
+                                    </option>
+                                    <option value="PN">Pitcairn</option>
+                                    <option value="PL">Poland</option>
+                                    <option value="PT">Portugal</option>
+                                    <option value="PR">Puerto Rico</option>
+                                    <option value="QA">Qatar</option>
+                                    <option value="MK">Republic of North
+                                        Macedonia
+                                    </option>
+                                    <option value="RO">Romania</option>
+                                    <option value="RU">Russian Federation
+                                        (the)
+                                    </option>
+                                    <option value="RW">Rwanda</option>
+                                    <option value="RE">Réunion</option>
+                                    <option value="BL">Saint Barthélemy</option>
+                                    <option value="SH">Saint Helena, Ascension
+                                        and Tristan da Cunha
+                                    </option>
+                                    <option value="KN">Saint Kitts and Nevis
+                                    </option>
+                                    <option value="LC">Saint Lucia</option>
+                                    <option value="MF">Saint Martin (French
+                                        part)
+                                    </option>
+                                    <option value="PM">Saint Pierre and
+                                        Miquelon
+                                    </option>
+                                    <option value="VC">Saint Vincent and the
+                                        Grenadines
+                                    </option>
+                                    <option value="WS">Samoa</option>
+                                    <option value="SM">San Marino</option>
+                                    <option value="ST">Sao Tome and Principe
+                                    </option>
+                                    <option value="SA">Saudi Arabia</option>
+                                    <option value="SN">Senegal</option>
+                                    <option value="RS">Serbia</option>
+                                    <option value="SC">Seychelles</option>
+                                    <option value="SL">Sierra Leone</option>
+                                    <option value="SG">Singapore</option>
+                                    <option value="SX">Sint Maarten (Dutch
+                                        part)
+                                    </option>
+                                    <option value="SK">Slovakia</option>
+                                    <option value="SI">Slovenia</option>
+                                    <option value="SB">Solomon Islands</option>
+                                    <option value="SO">Somalia</option>
+                                    <option value="ZA">South Africa</option>
+                                    <option value="GS">South Georgia and the
+                                        South Sandwich Islands
+                                    </option>
+                                    <option value="SS">South Sudan</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="LK">Sri Lanka</option>
+                                    <option value="SD">Sudan (the)</option>
+                                    <option value="SR">Suriname</option>
+                                    <option value="SJ">Svalbard and Jan Mayen
+                                    </option>
+                                    <option value="SE">Sweden</option>
+                                    <option value="CH">Switzerland</option>
+                                    <option value="SY">Syrian Arab Republic
+                                    </option>
+                                    <option value="TW">Taiwan (Province of
+                                        China)
+                                    </option>
+                                    <option value="TJ">Tajikistan</option>
+                                    <option value="TZ">Tanzania, United Republic
+                                        of
+                                    </option>
+                                    <option value="TH">Thailand</option>
+                                    <option value="TL">Timor-Leste</option>
+                                    <option value="TG">Togo</option>
+                                    <option value="TK">Tokelau</option>
+                                    <option value="TO">Tonga</option>
+                                    <option value="TT">Trinidad and Tobago
+                                    </option>
+                                    <option value="TN">Tunisia</option>
+                                    <option value="TR">Turkey</option>
+                                    <option value="TM">Turkmenistan</option>
+                                    <option value="TC">Turks and Caicos Islands
+                                        (the)
+                                    </option>
+                                    <option value="TV">Tuvalu</option>
+                                    <option value="UG">Uganda</option>
+                                    <option value="UA">Ukraine</option>
+                                    <option value="AE">United Arab Emirates
+                                        (the)
+                                    </option>
+                                    <option value="GB">United Kingdom of Great
+                                        Britain and Northern Ireland (the)
+                                    </option>
+                                    <option value="UM">United States Minor
+                                        Outlying Islands (the)
+                                    </option>
+                                    <option value="US">United States of America
+                                        (the)
+                                    </option>
+                                    <option value="UY">Uruguay</option>
+                                    <option value="UZ">Uzbekistan</option>
+                                    <option value="VU">Vanuatu</option>
+                                    <option value="VE">Venezuela (Bolivarian
+                                        Republic of)
+                                    </option>
+                                    <option value="VN">Viet Nam</option>
+                                    <option value="VG">Virgin Islands
+                                        (British)
+                                    </option>
+                                    <option value="VI">Virgin Islands (U.S.)
+                                    </option>
+                                    <option value="WF">Wallis and Futuna
+                                    </option>
+                                    <option value="EH">Western Sahara</option>
+                                    <option value="YE">Yemen</option>
+                                    <option value="ZM">Zambia</option>
+                                    <option value="ZW">Zimbabwe</option>
+                                </select>
+                                <input name="email" type="email"
+                                       class="input1 mb-3"
+                                       placeholder="Email" required>
+                                <input name="company" type="text"
+                                       class="input1 mb-3"
+                                       placeholder="Company">
+                                <textarea name="message" rows="4" class="input1"
+                                          placeholder="Your Message"
+                                          required></textarea>
+
+                                <div class="text-right">
+                                    <button type="submit" class="btn3">{% translate 'SEND' %}
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <br>
+                        <div class=" text-center text-color-4-light font-weight-bold"
+                             style="font-size: .9rem; color: red">
+                            <span class="response-msg"></span>
+                        </div>
+                    </form>
+                    <br>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="support-modal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="close-box" onclick="$('#support-modal').find('iframe').remove();$('#support-modal').removeClass('show');$('#support-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                    <img src="{% static 'img/bgclose.png' %}"
+                                             height="40" alt="" style="position:absolute;top:0;left:0;">
+                    <a data-dismiss="modal" style="" >
+                        <i class="fas fa-times" style="color:#fff;"></i></a>
+                </div>
+                <div class="modal-header">
+                    <h3>{% translate 'CONTACT SUPPORT' %}</h3>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-box" id="support-form"
+                          method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input name="username" type="text"
+                                       class="input1 mb-3"
+                                       placeholder="Username" required>
+                                <input name="phone_number" type="number"
+                                       class="input1 mb-3"
+                                       placeholder="Phone Number" required>
+                                <select name="country" class="input1 mb-3"
+                                        required>
+                                    <option value="" disabled  hidden>
+                                        Country
+                                    </option>
+                                    <option value="BD" selected>Bangladesh</option>
+                                    <option disabled>---------------</option>
+                                    {% for country in countries %}
+                                       {% if country.code != 'NG' %}
+                                        <option value="{{ country.code }}">{{ country.name }}</option>
+                                        {% endif%}
+                                    {% endfor %}
+                                </select>
+                                <select name="support_type" class="input1 mb-3"
+                                        required>
+                                    <option value="" disabled selected hidden>
+                                        {% translate 'I Need Support With' %}
+                                    </option>
+                                    <option value="subscribe_issue">
+                                        {% translate 'Unable to subscribe to Engage' %}
+                                    </option>
+                                    <option value="account_problem">
+                                        {% translate 'Problem with account access' %}
+                                    </option>
+                                    <option value="account_locked">
+                                        {% translate 'Locked or suspended account issue' %}
+                                    </option>
+                                    <option value="tournaments">{% translate 'Queries about tournaments' %}
+                                    </option>
+                                    <option value="games">
+                                        {% translate 'Games not working for me' %}
+                                    </option>
+                                    <option value="help_engage">
+                                        {% translate 'Help using Engage' %}
+                                    </option>
+                                    <option value="help_paid">
+                                        {% translate 'Help with paid features' %}
+                                    </option>
+                                    <option value="prizes">
+                                        {% translate 'Question about Prizes' %}
+                                    </option>
+                                    <option value="redeem_coins">
+                                        {% translate 'Redeem Coins queries' %}
+                                    </option>
+                                    <option value="other">
+                                        {% translate 'Other problem or issue' %}
+                                    </option>
+                                </select>
+                                <input name="email" type="email"
+                                       class="input1 mb-3"
+                                       placeholder="Email" required>
+                                <textarea name="message" rows="4" class="input1"
+                                          placeholder="{% translate 'Describe the Problem You're Facing' %}"
+                                          required></textarea>
+
+                                <div class="text-right">
+                                    <button type="submit" class="btn3">{% translate 'SEND' %}
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <br>
+                        <div class=" text-center text-color-4-light font-weight-bold"
+                             style="font-size: .9rem; color: red">
+                            <span class="response-msg"></span>
+                        </div>
+                    </form>
+                    <br>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal fade">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="close-box">
+                    <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+                </div>
+                <div class="modal-header">
+                    <h3>Register</h3>
+                </div>
+                <div class="modal-body">
+                    <form method="post" class="register-form">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <input type="text" class="input1"
+                                       name="phone_number"
+                                       placeholder="{% translate 'Enter Phone Number' %}"
+                                       required>
+                                <div class="text-right">
+                                    <button type="submit" class="btn3">{% translate 'Next' %}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <p>{% translate 'You already have an account?' %}
+                                    <a class="go-to-login-btn"
+                                       href="javascript:void(0)">{% translate 'Login!' %}</a>
+                                </p>
+
+                                <br>
+                                <div class=" text-center text-color-4-light font-weight-bold"
+                                     style="font-size: .9rem; color: red">
+                                    <span class="response-msg"></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <form class="register-otp-form" style="display: none;">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <input type="text" class="input1" required
+                                       name="code"
+                                       placeholder="{% translate 'Enter 6 Digits Code' %}">
+                                <div class="text-right">
+                                    <button type="submit" class="btn3">{% translate 'Next' %}
+                                    </button>
+                                </div>
+
+                                <br>
+                                <div class=" text-center text-color-4-light font-weight-bold"
+                                     style="font-size: .9rem; color: red">
+                                    <span class="response-msg"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="reset-modal" class="modal fade">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="title-wrapper horizontal-tabbed no-icon">
+                        <h3 class="box-title">{% translate 'RECOVER PASSWORD' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <input type="text" class="input1"
+                                   placeholder="EMAIL">
+                        </div>
+                        <p class="p-reset">{% translate 'Enter your registered email to receive the password reset' %} </p>
+
+                        <div class="col-md-6">
+                            <button class="btn2 big">{% translate 'RESET PASSWORD' %}</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
+<div class="modal fade" id="games-subscription-notifications" tabindex="-1" role="dialog"
+     aria-labelledby="games-subscription-notifications" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="games-notifications-title"></h5>
+            </div>
+            <div class="modal-body">
+                <p id="games-notifications-body"></p>
+            </div>
+            <div class="col-md-12 text-center">
+                <div class="info-box"></div>
+               
+                <p></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="games-notifications" tabindex="-1" role="dialog"
+     aria-labelledby="games-notifications" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="games-notifications-title"></h5>
+            </div>
+            <div class="modal-body">
+                <p id="games-notifications-body"></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="purchase-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+            </div>
+           
+            <div class="col-md-12 text-center">
+                <div class="info-box"></div>
+                <button id="purchase-btn" data-dismiss="modal" class="btn2 big c2">
+                    {% translate 'Purchase' %}
+                </button>
+                <button data-dismiss="modal" class="btn2 big">
+                    {% translate 'Cancel' %}
+                </button>
+                <p></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+            </div>
+            <div class="modal-body">
+                <div class="info-box"></div>
+                <div class="text-center">
+                    <button data-dismiss="modal" class="btn3 mt-2">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="info-modal1" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+            </div>
+            <div class="modal-body">
+                <div class="info-box"></div>
+                <div class="text-center">
+                    <button data-dismiss="modal" class="btn3 mt-2">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="game-fullscreen-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content" style="background:#000;"> 
+            <div class="close-box" onclick="$('#game-fullscreen-modal').find('iframe').remove();$('#game-fullscreen-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open');$('#playButton').show();$('#adContainer').html('');$(window).scrollTop($('.sec-3').offset().top); closeVideoAd();" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-body" style="padding:0!important;">
+                <div class="info-box">
+
+                </div>
+
+                <div class="rotate_dev" id="rtdev">
+                    <div class="rotate_device">Please rotate your device.</div>
+                </div>
+
+                {% if user.subscription == "free" or not user.is_billed %}
+                
+                  <div id="mainContainer">
+                    <div id="content">
+                      <video id="contentElement" playsinline>
+                        <source src="{% static 'js/blank.mp4' %}"></source>
+                            </video>
+                     </div>   
+                    <div id="adContainer"></div>
+
+                    <div id="play_btn_cont">
+                        <button id="playButton"><div class="play"></div></button>
+                    </div>
+                    <div id="pause_btn_cont">
+                        <button id="pauseButton"><div class="pause"></div></button>
+                    </div>                    
+                    
+
+                  </div>
+                 
+                  <div class="close_video_ad" onclick="closeVideoAd()">x</div>
+                  <div class="pink_info">{% translate 'Please resume and watch full video to collect your reward' %}</div>
+                  <div id="timerAd"></div>
+                
+                  <script type="text/javascript">
+                  $("#game-fullscreen-modal").on('show.bs.modal', function(){                        
+                        console.log("game on show.bs.modal attempt autoplay");                    
+                        initDesktopAutoplayExample();
+                    });
+                    
+                   </script>
+
+                    {% endif %}
+                    
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="googleadd-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md" role="document" style="height:400px;">
+        <div class="modal-content" style="height:400px;">
+            <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+            </div>
+            <div class="modal-body" style="height:300px;position:relative;width:726px;">
+                <div style="width:710px;height:300px;position:relative;">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1363749472822465"
+                    crossorigin="anonymous"></script>
+    
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:300px"
+         data-ad-client="ca-pub-1363749472822465"
+         data-adtest="on"
+         data-ad-format="Rewarded"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>  
+
+<div class="modal fade" id="live-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md" role="document" style="height:400px;">
+        <div class="modal-content">
+            <div class="close-box">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal">
+                    <i class="fas fa-times" ></i></a>
+            </div>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+            </div>
+            <div class="modal-body">
+               <iframe src="" width="100%"  height='100%' border="0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>  
+<div class="modal fade" id="faq-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content"> 
+            <div class="close-box" onclick="$('#faq-modal').find('iframe').remove();$('#faq-modal').removeClass('show');$('#faq-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3>  {% translate 'FAQs' %}</h3>
+            </div>
+            <div class="modal-body" style="padding:0!important;">
+                <div class="page-box infopage">
+                    <div class="max-page-width">
+                        
+                        
+                        <div class="text-container">
+                            <div class="content">
+                                <div class="accordion" id="accordionFAQ">
+                                    {% for faq in operator.operatorfaq_set.all %}
+                                        <div class="card">
+                                            <div class="card-header"
+                                                 id="heading{{ faq.id }}">
+                                                <h2 class="mb-0">
+                                                    <button class="btn btn-link btn-block text-left"
+                                                            type="button"
+                                                            data-toggle="collapse"
+                                                            data-target="#collapse{{ faq.id }}"
+                                                            aria-expanded="false"
+                                                    >
+                                                        {{ faq.title }}
+                                                    </button>
+                                                </h2>
+                                            </div>
+            
+                                            <div id="collapse{{ faq.id }}"
+                                                 class="collapse"
+                                                 aria-labelledby="heading{{ faq.id }}"
+                                                 data-parent="#accordionFAQ">
+                                                <div class="card-body">
+                                                    {{ faq.description|safe }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="privacy-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content"> 
+            <div class="close-box" onclick="$('#privacy-modal').find('iframe').remove();$('#privacy-modal').removeClass('show');$('#privacy-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3> {% translate 'PRIVACY POLICY' %}</h3>
+            </div>
+            <div class='page-box'>
+            <div class="text-container">
+                <div class="content">
+                     <p>{% translate 'To be transparent with your users about what personal information you collect and what you do with it, you are required to publish a Privacy Policy agreement on your website or give in-app access to it.' %}</p>
+
+                    <p> {% translate 'Websites usually post a link to the complete Privacy Policy agreement from the footer of the website, whereas apps generally add the Privacy Policy to an "About" or "Legal" menu.' %}</p>
+
+                    <p> {% translate 'Another popular location for ecommerce store apps and websites is the checkout page, or account registration page if you don\'t have an ecommerce component but allow users to create accounts.' %}</p>
+
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="disclaimer-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content"> 
+            <div class="close-box" onclick="$('#disclaimer-modal').find('iframe').remove();$('#disclaimer-modal').removeClass('show');$('#disclaimer-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3> {% translate 'DISCLAIMER' %}</h3>
+            </div>
+            <div class='page-box'>
+            <div class="text-container">
+                <div class="content">
+                    <p>{% translate 'All the information on this website is published in good faith and for general information purpose only.' %}</p>
+
+                    <p>{% translate 'MTN Engage does not make any warranties about the completeness, reliability and accuracy of this information. Any action you take upon the information you find on this website (MTN Engage), is strictly at your own risk. MTN Engage will not be liable for any losses and/or damages in connection with the use of our website.' %}</p>
+    
+                    <p>{% translate 'From our website, you can visit other websites by following hyperlinks to such external sites. While we strive to provide only quality links to useful and ethical websites, we have no control over the content and nature of these sites. These links to other websites do not imply a recommendation for all the content found on these sites. Site owners and content may change without notice and may occur before we have the opportunity to remove a link which may have gone \'bad\'.' %}</p>
+    
+                    <p>{% translate 'Please be also aware that when you leave our website, other sites may have different privacy policies and terms which are beyond our control. Please be sure to check the Privacy Policies of these sites as well as their "Terms of Service" before engaging in any business or uploading any information.' %}</p>
+    
+                    </div></div>
+            </div></div>
+    </div>
+</div>
+
+<div class="modal fade" id="terms-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content"> 
+            <div class="close-box" onclick="$('#terms-modal').find('iframe').remove();$('#terms-modal').removeClass('show');$('#terms-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;margin-left: 27px;
+                                         margin-top: 1px;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3> {% translate 'TERMS & CONDITIONS' %}</h3>
+            </div>
+            <div class="page-box">
+                <div class="text-container">
+                    <div class="content">
+                        {{ operator.operatorwebsite.terms_description|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="about-modal" tabindex="-1" role="dialog" style="width:100%;height:100%;">
+    <div class="modal-dialog modal-md" role="document" style="max-width:100%!important;"> 
+        <div class="modal-content"> 
+            <div class="close-box" onclick="$('#about-modal').find('iframe').remove();$('#about-modal').removeClass('show');$('#about-modal').hide();$('.modal-backdrop').remove();$('body').removeClass('modal-open')" style="background:#1C1E4E;">
+                <img src="{% static 'img/bgclose.png' %}"
+                                         height="40" alt="" style="position:absolute;top:0;left:0;">
+                <a data-dismiss="modal" style="" >
+                    <i class="fas fa-times" style="color:#fff;"></i></a>
+            </div>
+            <div class="modal-header">
+                <h3> {% translate 'ENGAGE AND MORE' %}</h3>
+            </div>
+            <div class="modal-body" style="padding:0!important;">
+                <div class="page-box infopage">
+                    <div class="max-page-width">
+                        <div class="text-container">
+                            <div class="content">
+                                {{ operator.operatorwebsite.about_us_description|safe }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% if user.is_authenticated %}
+    <div id="settings-modal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="close-box">
+                    <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+                </div>
+                <div class="modal-header">
+                    <h3>Edit Profile</h3>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-box" id="edit-profile-form">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="profile-page">
+                                    <div class="avatar-select"
+                                         for="profile-img">
+                                        <input value="{{ user.avatar.id }}"
+                                               type="text" name="avatar" hidden
+                                               required>
+                                        {% if user.avatar %}
+                                            <img class="selected-avatar-img"
+                                                 src="{{ user.avatar.image.url }}"
+                                                 alt="avatar">
+                                        {% else %}
+                                            <img class="selected-avatar-img"
+                                                 src="{% static 'img/profile.png' %}"
+                                                 alt="avatar">
+                                        {% endif %}
+
+                                        <div class="avatar-drop">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'MTN Number' %}</label>
+                                    <div class="right">
+                                        <input name="mobile" type="text" required readonly='readonly'
+                                               value="{{ user.mobile|default_if_none:"" }}">
+                                    </div>
+                                </div>
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'Name' %}</label>
+                                    <div class="right">
+                                        <input name="name" type="text" spellcheck="false" required id="profile_name"
+                                               value="{{ user.nickname|default_if_none:"" }}">
+                                    </div>
+                                </div>
+
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'Email' %}</label>
+                                    <div class="right">
+                                        <input name="email" type="email"
+                                               required
+                                               value="{{ user.email|default_if_none:"" }}">
+                                    </div>
+                                </div>
+
+                                <div class="input2 mb-3"  {% if user.profile.birthdate %} style="background-color: #ddd;" {% endif %}>
+                                    <label for="">{% translate 'Date Of Birth' %}</label>
+                                    <div class="right">
+                                        <div style="float:left;position:relative;margin-right: 22px;">                       
+                                            <select value="{{ user.profile.birthdate|date:'m' }}" {% if user.profile.birthdate %} style="pointer-events: none;" {% endif %}
+                                                    name="data_month" required
+                                                    class="text-center">
+                                                <option value="01"
+                                                        {% if user.profile.birthdate|date:'m' == '01' %}selected{% endif %}>
+                                                    Jan
+                                                </option>
+                                                <option value="02"
+                                                        {% if user.profile.birthdate|date:'m' == '02' %}selected{% endif %}>
+                                                    Feb
+                                                </option>
+                                                <option value="03"
+                                                        {% if user.profile.birthdate|date:'m' == '03' %}selected{% endif %}>
+                                                    Mar
+                                                </option>
+                                                <option value="04"
+                                                        {% if user.profile.birthdate|date:'m' == '04' %}selected{% endif %}>
+                                                    Apr
+                                                </option>
+                                                <option value="05"
+                                                        {% if user.profile.birthdate|date:'m' == '05' %}selected{% endif %}>
+                                                    May
+                                                </option>
+                                                <option value="06"
+                                                        {% if user.profile.birthdate|date:'m' == '06' %}selected{% endif %}>
+                                                    Jun
+                                                </option>
+                                                <option value="07"
+                                                        {% if user.profile.birthdate|date:'m' == '07' %}selected{% endif %}>
+                                                    Jul
+                                                </option>
+                                                <option value="08"
+                                                        {% if user.profile.birthdate|date:'m' == '08' %}selected{% endif %}>
+                                                    Aug
+                                                </option>
+                                                <option value="09"
+                                                        {% if user.profile.birthdate|date:'m' == '09' %}selected{% endif %}>
+                                                    Sep
+                                                </option>
+                                                <option value="10"
+                                                        {% if user.profile.birthdate|date:'m' == '10' %}selected{% endif %}>
+                                                    Oct
+                                                </option>
+                                                <option value="11"
+                                                        {% if user.profile.birthdate|date:'m' == '11' %}selected{% endif %}>
+                                                    Nov
+                                                </option>
+                                                <option value="12"
+                                                        {% if user.profile.birthdate|date:'m' == '12' %}selected{% endif %}>
+                                                    Dec
+                                                </option>
+                                            </select>
+                                            <i class="fa fa-chevron-down" aria-hidden="true" style="right:-17px;"></i>
+                                       </div>    
+                                       <div style="float:left;position:relative;margin-right: 22px;"> 
+                                        <select name="data_day" required {% if user.profile.birthdate %} style="pointer-events: none;" {% endif %}
+                                                class="text-center">
+                                            {% for day in days %}
+                                                <option value="{{ day }}"
+                                                        {% if user.profile.birthdate|date:'d' == day %}selected{% endif %}>{{ day }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <i class="fa fa-chevron-down" aria-hidden="true" style="right:-17px;"></i>
+                                    </div>
+                                    <div style="float:left;position:relative;"> 
+                                        <select name="data_year" required {% if user.profile.birthdate %} style="pointer-events: none;" {% endif %}
+                                                class="text-center"
+                                                id="">
+                                            {% for year in years %}
+                                                <option value="{{ year }}"
+                                                        {% if user.profile.birthdate|date:'Y' == year %}selected{% endif %}>{{ year }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <i class="fa fa-chevron-down" aria-hidden="true" style="right:-15px;"></i>
+                                    </div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'Nationality' %}</label>
+                                    <div class="right" style="position:relative">
+                                        <select
+                                                name="country"
+                                                required>
+                                            <option value="" disabled 
+                                                    hidden>
+                                                {% translate 'Country' %}
+                                            </option>
+                                            <option value="BD" selected>{% translate 'Bangladesh' %}</option>
+                                            <option disabled>---------------</option>
+                                            {% for country in countries %}
+                                                {% if country.code != 'NG' %}
+                                                <option value="{{ country.code }}"
+                                                        {% if country.code == user.country %}selected{% endif %}>{{ country.name }}</option>
+                                                {% endif %}           
+                                            {% endfor %}
+                                        </select>
+                                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'Gender' %}</label>
+                                    <div class="right" style="position:relative">
+                                        <select name="gender" id="" required>
+                                            <option value="male"
+                                                    {% if user.profile.gender == 'male' %}selected{% endif %}>
+                                                {% translate 'Male' %}
+                                            </option>
+                                            <option value="female"
+                                                    {% if user.profile.gender == 'female' %}selected{% endif %}>
+                                                {% translate 'Female' %}
+                                            </option>
+                                        </select>
+                                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="input2 mb-3">
+                                    <label for="">{% translate 'State' %} <br/></label>
+                                    <div class="right" style="position:relative">
+                                        <select name="residency" id="" required>
+                                            {% for state in states %}
+                                                <option value="{{ state }}"
+                                                        {% if user.profile.residency == state %}selected{% endif %}>{{ state }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                {#                            <div class="input2 mb-3">#}
+                                {#                                <label for="">www.facebook.com/</label>#}
+                                {#                                <div class="right">#}
+                                {#                                    <input name="facebook_link" type="text"#}
+                                {#                                           value="engage">#}
+                                {#                                </div>#}
+                                {#                            </div>#}
+                                {##}
+                                {#                            <div class="input2">#}
+                                {#                                <label for="">www.instagram.com/</label>#}
+                                {#                                <div class="right">#}
+                                {#                                    <input name="instagram_link" type="text"#}
+                                {#                                           value="engage">#}
+                                {#                                </div>#}
+                                {#                            </div>#}
+
+                                <div class="alert alert-danger error-msg mt-3"
+                                     style="display: none;"></div>
+                                <div class="alert alert-success success-msg mt-3"
+                                     style="display: none;"></div>
+                                <div class="text-right">
+                                    <button type="submit" class="btn3">SAVE
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+ 
+{% endif %}
+
+<div id="congrats-modal1" class="modal fade hp_tourn">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div> -->
+            <div class="modal-header">
+                <h3>{% translate 'CONGRATULATIONS' %}</h3>
+            </div>
+            <div class="modal-body">
+                   <div class="modal_contenu">
+                        <div class="purple">{% translate 'You have Earned 50 coins by clicking on the video.' %}</div>
+                        <div class="pink">{% translate 'Watch and click to earn more!' %}</div>
+                        <!-- <div class="tourn_btn">WATCH</div> -->
+                        <div class="tourn_btn" onclick="$('#congrats-modal1').modal('hide'); closeVideoAd(); initDesktopAutoplayExample();">{% translate 'WATCH' %}</div>
+                   </div>
+            </div>
+             <div class="pic_modal"><img src="{% static 'img/50-coins.png' %}" /></div>   
+        </div>
+    </div>
+</div>
+
+<div id="congrats-modal2" class="modal fade hp_tourn">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div> -->
+            <div class="modal-header">
+                <h3>{% translate 'CONGRATULATIONS' %}</h3>
+            </div>
+            <div class="modal-body">
+                   <div class="modal_contenu">
+                        <div class="purple">{% translate 'You have earned 5 coins for watching!' %}</div>
+                        <div class="pink">{% translate 'Earn 50 coins by clicking on the video.' %}</div>
+                        <!-- <div class="tourn_btn">WATCH</div> -->
+                        <div class="tourn_btn" onclick="$('#congrats-modal2').modal('hide');$('#playButton, #pauseButton, #timerAd').css('display','none');$('#adContainer').html(''); initDesktopAutoplayExample();">WATCH</div>
+                   </div>
+            </div>
+             <div class="pic_modal"><img src="{% static 'img/5-coins.png' %}" /></div>   
+        </div>
+    </div>
+</div>
+
+
+<div id="congrats-modal3" class="modal fade hp_tourn">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div> -->
+            <div class="modal-header">
+                <h3>{% translate 'LIMIT REACHED' %}</h3>
+            </div>
+            <div class="modal-body">
+                   <div class="modal_contenu">
+                        <!-- <div class="purple">You have Earned 50 coins by clicking on the video.</div> -->
+                        <div class="purple" style="margin-bottom: 36px;">You have reached your maximum limit of
+                            videos for today, <span class="pink" style="margin-bottom: 0px;">{% translate 'earn more coins later.' %}</span></div>
+                        <!-- <div class="tourn_btn">CLOSE</div> -->
+                        <div class="tourn_btn" onclick="$('#congrats-modal3').modal('hide');">{% translate 'CLOSE' %}</div>
+                   </div>
+            </div>
+             <div class="pic_modal"><img src="{% static 'img/limit-reached.png' %}" /></div>   
+        </div>
+    </div>
+</div>
+
+<div id="congrats-modal4" class="modal fade hp_tourn">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- <div class="close-box">
+                <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+            </div> -->
+            <div class="modal-header">
+                <h3>{% translate 'VIDEO NOT READY YET' %}</h3>
+            </div>
+            <div class="modal-body">
+                   <div class="modal_contenu">
+                        <div class="purple">{% translate 'The next video is not yet ready,' %}' </div>
+                        <div class="pink" style="margin-bottom: 38px;">{% translate 'please try again later' %}</div>
+                        <!-- <div class="tourn_btn">CLOSE</div> -->
+                        <div class="tourn_btn" onclick="$('#congrats-modal4').modal('hide');">{% translate 'CLOSE' %}</div>
+                   </div>
+            </div>
+             <div class="pic_modal"><img src="{% static 'img/video-not-ready-yet.png' %}" /></div>   
+        </div>
+    </div>
+</div>
+
+
+<div id="upgrade-package-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="text-align: center; background-color: #1D0F26; border-radius: 10px;">          
+             
+            <div class="modal-body" style="padding-top: 47px; width: 84%; margin: 0px auto 6px;">                    
+                <div style="color:#c50c0c">{% translate 'SUBSCRIBERS ONLY!' %}</div>
+                <div style="margin-bottom: 20px;color: #FFF;font-size: 0.8rem;">{% translate 'PLEASE UPGRADE FROM THE PACKAGE TO DAILY PACKAGE TO BE ABLE TO JOIN TOURNAMENTS. TO UPGRADE PLEASE CLICK ON THE BUTTON BELOW.' %}</div>                    
+                <div class="btn_upgrade" style="cursor: pointer; background-color: #c50c0c; height: 44px; padding-top: 10px; font-weight: 800; border-radius: 4px; color: #181022; text-align: center; max-width: 100%; margin: 0px auto 20px;">{% translate 'UPGRADE PACKAGE' %}</div>                   
+            </div>
+                
+        </div>
+    </div>
+</div>
+
+<div id="upgrade-package-pgame-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="text-align: center; background-color: #1D0F26; border-radius: 10px;">          
+             
+            <div class="modal-body" style="padding-top: 47px; width: 84%; margin: 0px auto 6px;">                    
+                <div style="color:#c50c0c">{% translate 'SUBSCRIBERS ONLY!' %}</div>
+                <div style="margin-bottom: 20px;color: #FFF;font-size: 0.8rem;">{% translate 'PLEASE UPGRADE FROM THE PACKAGE TO DAILY PACKAGE TO BE ABLE TO PLAY PREMIUM GAMES. TO UPGRADE PLEASE CLICK ON THE BUTTON BELOW.' %}</div>                    
+                <div class="btn_upgrade" style="cursor: pointer; background-color: #c50c0c; height: 44px; padding-top: 10px; font-weight: 800; border-radius: 4px; color: #181022; text-align: center; max-width: 100%; margin: 0px auto 20px;">{% translate 'UPGRADE PACKAGE' %}</div>                   
+            </div>
+                
+        </div>
+    </div>
+</div>
+
+<div id="upgrade-package-coins-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="text-align: center; background-color: #1D0F26; border-radius: 10px;">          
+
+            <div class="modal-body" style="padding-top: 47px; width: 84%; margin: 0px auto 6px;">                    
+                <div style="color:#FF0090">{% translate 'SUBSCRIBERS ONLY!' %}</div>
+                <div style="margin-bottom: 20px;color: #FFF;font-size: 0.8rem;">{% translate 'PLEASE UPGRADE FROM THE FREE PACKAGE TO N50 PACKAGE TO BE ABLE TO SEND COINS TO YOUR FRIENDS. TO UPGRADE PLEASE CLICK ON THE BUTTON BELOW.' %}</div>                    
+                <div class="btn_upgrade" style="cursor: pointer; background-color: #FF0090; height: 44px; padding-top: 10px; font-weight: 800; border-radius: 4px; color: #181022; text-align: center; max-width: 100%; margin: 0px auto 20px;">{% translate 'UPGRADE PACKAGE' %}</div>                   
+</div>
+
+        </div>
+    </div>
+</div>
+
+{% if user.is_authenticated and user.subscription == "free" and user.go_premium_sent == False%}
+<div id="go-premium-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="text-align: center; background-color: #0D132D; ">          
+            <div class="modal-body" style="padding: 20px 0 52px 0;margin: 0px auto 6px;">                    
+                <div class="close-box" style="background: transparent; float: right; margin-bottom: 52px; margin-right: 17px;">
+                    <a data-dismiss="modal" href=""><i class="fas fa-times" style="color: black; background-color: #EF0C75; cursor: pointer; width: 27px; height: 28px; text-align: center; padding-top: 3px; border-radius: 20px; top: 31px; position: absolute; right: 19px;"></i></a>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <img src='/static/img/premium_puic.jpg'/>
+                </div>                    
+               <div class="btn_upgrade" style="cursor: pointer; background-color: #FF0090; font-weight: bold; color: #181022; text-align: center; max-width: 292px; margin: 33px auto 0; height: 57px; line-height: 57px; text-transform: uppercase; font-size: 25px;">{% translate 'I Agree' %}</div>                   
+            </div>
+        </div>
+    </div>
+</div>
+ {% endif %}
+
+
+{% block javascript %}
+{% if user.is_authenticated %}
+            
+            <script type="application/javascript"
+                src="{% static 'js/fcm.js' %}"></script>
+ {% endif %} 
+
+
+{% endblock %}
+
+{% comment %}
+<div class="page_loder" id="page_loder">
+    <div class="pg_loader"></div>
+</div>
+ 
+
+<script type="text/javascript">
+window.addEventListener('load', function () {
+    document.getElementById("page_loder").style.display = "none";
+})
+
+function closeSideMenu()
+{
+    document.getElementById('sidebar').classList.remove('active');
+}
+
+function readAllNotifications()
+{
+    $(".notification-dropdown").removeClass("show-notification");
+
+    var notificationsCount = $("#notifications-count").text();
+
+    if (notificationsCount.length >= 1 && $(this).parents('.new-notification').length!=0) {
+      notificationsCount = parseInt(notificationsCount);
+      $("#notifications-count").text(
+        `${notificationsCount > 0 ? notificationsCount - 1 : 0}`
+      );
+      if(notificationsCount > 1)
+        $('#notifications-count').css('background','#951313');
+      else 
+        $('#notifications-count').css('background','#650f5e');   
+    }
+    else if (notificationsCount.length == 0)
+      $('#notifications-count').css('background','#650f5e');
+
+
+    const notificationId = $(this).data("id");
+    updateNotificationStatus(notificationId);
+    
+    $(this).removeClass('new-notification').addClass('earlier-notification');
+    $(".notification-dropdown").removeClass("show-notification");
+}
+
+screen.orientation.addEventListener("change", function(e) {
+    // Do something on change
+    
+});
+
+
+</script>
+
+{% endcomment %}
+
+<input type="hidden" id="userSub" value="{{user.subscription}}" />
+<input type="hidden" id="userIsBilled" value="{{user.is_billed}}" />
+
+<script type="text/javascript">
+      function setCookie(cname, cvalue, exdays) {
+                const d = new Date();
+                d.setTime(d.getTime() + (exdays*24*60*60*1000));
+                let expires = "expires="+ d.toUTCString();
+                document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+            }
+
+            function getCookie(cname) {
+                let name = cname + "=";
+                let decodedCookie = decodeURIComponent(document.cookie);
+                let ca = decodedCookie.split(';');
+                for(let i = 0; i <ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                    }
+                    if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                    }
+                }
+                return "";
+            }
+
+            function changeLanguage()
+            { 
+                console.log("ddlLanguage",$('#ddlLaguage').val());
+                if($('#ddlLaguage').val() == "ar")
+                {
+                    $('#cssfile').attr('href','{% static "css/styles.rtl.css" %}');
+                    $('body').addClass('ar');  
+                    setCookie('language','ar',3);                   
+                }
+                else{
+                    $('#cssfile').attr('href','{% static "css/styles.css" %}');
+                    $('body').removeClass('ar');
+                    setCookie('language','en',3); 
+                }
+            }
+
+            $('body').css('visibility','hidden');
+
+            window.addEventListener('load', function () {
+ 
+                try{
+                    var lang = getCookie('language');  
+                    console.log("ddlLanguage",$('#ddlLaguage').val());   
+                    if(lang == "")
+                    {
+                        $('#cssfile').attr('href','{% static "css/styles.rtl.css" %}');
+                        $('body').addClass('ar');  
+                        setCookie('language','ar',3);                   
+                            $('#ddlLaguage').val('ar');
+                    }                            
+
+                    if(lang == "ar" || lang_code == "")
+                {
+                    $('#cssfile').attr('href','{% static "css/styles.rtl.css" %}');
+                    $('body').addClass('ar');  
+                    setCookie('language','ar',3);                   
+                        $('#ddlLaguage').val('ar');
+                }
+                else{
+                    $('#cssfile').attr('href','{% static "css/styles.css" %}');
+                    $('body').removeClass('ar');
+                    setCookie('language','en',3); 
+                        $('#ddlLaguage').val('en'); 
+                }
+
+                    $('body').css('visibility','visible');
+                }
+                catch(e){
+                    $('#cssfile').attr('href','{% static "css/styles.css" %}');
+                        $('body').removeClass('ar');
+                        setCookie('language','en',3); 
+                        $('#ddlLaguage').val('en');
+
+                    $('body').css('visibility','visible');
+            }
+                
+            });
+ 
+</script>
+
+</body>
+</html>
+

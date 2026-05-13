@@ -1,0 +1,733 @@
+{% extends 'master.html' %}
+{% load i18n %}
+{% load static %}
+{% load humanize %}
+{% load big_number %}
+{% load call_method %}
+{% block javascript %}
+
+    <script>
+
+        var tournament_slug = '{{ tournament.slug }}'
+        var game_slug = '{{ tournament.game.game_model }}'
+        var game_name = '{{ tournament.game.name }}'
+        var openG_name = '{{ tournament.game.slug }}'
+        var tournament_id = '{{ tournament.id }}'
+        var user_username = '{{ user.username }}'
+        var pay_fee_url = "{% url 'orders-pay-fee' %}";
+    </script>
+    <script src="{% static 'js/pages/tournament.js' %}"></script>
+    <script>
+        const timeZone = 'Asia/Dhaka' //'Africa/Lagos' //Intl.DateTimeFormat().resolvedOptions().timeZone; // replace with the time zone you want to check
+         //var tournamentDate = '{{ tournament_started|date:"M d, Y" }} {{ tournament_started|time:"h:i:s" }}';
+         var tournamentDate = '{{ tournament_closed|date:"M d, Y" }} {{ tournament_closed|time:"H:i:s" }}';
+         var countDownDate = new Date(tournamentDate).getTime();
+         // Run myfunc every second
+       var myfunc = setInterval(function() {
+
+       //var now = new Date();
+       //var timezoneOffset = now.getTimezoneOffset();
+       //var userDatetime = new Date(now.getTime() + (timezoneOffset * 60 * 1000));
+        
+        const now = new Date();
+        const targetDate = now.toLocaleString('en-US', { timeZone });
+        const timeInMs = new Date(targetDate).getTime();
+        var timeleft = countDownDate - timeInMs;
+
+// Calculating the days, hours, minutes and seconds left
+var days = Math.floor(timeleft / (1000 * 60 * 60 * 24));
+var hours = Math.floor((timeleft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutes = Math.floor((timeleft % (1000 * 60 * 60)) / (1000 * 60));
+var seconds = Math.floor((timeleft % (1000 * 60)) / 1000);
+    
+// Result is output to the specific element
+document.getElementById("ctdays").innerHTML = days ==1 ? days + " day " : days + " days "
+document.getElementById("cthours").innerHTML = hours ==1 ? hours + " hour" : hours + " hours" 
+document.getElementById("ctmins").innerHTML = minutes ==1 ? minutes + " minute" : minutes + " minutes" 
+document.getElementById("ctsecs").innerHTML = seconds ==1 ? seconds + " second" : seconds + " seconds" 
+    
+// Display the message when countdown is over
+if (timeleft < 0) {
+    clearInterval(myfunc);
+    myfunc=0;
+    document.getElementById("ctdays").innerHTML = "";
+    document.getElementById("cthours").innerHTML = "" ;
+    document.getElementById("ctmins").innerHTML = "";
+    document.getElementById("ctsecs").innerHTML = "";
+
+    //document.getElementById("is_started").innerHTML =  "{% translate 'Tournament Started' %}";  
+    //document.getElementById("is_started").innerHTML ="";
+    document.getElementById("is_closed").innerHTML =  "{% translate 'Registration Closed' %}";  
+    document.getElementById("ct_down").style.display = "none";
+    //document.getElementById("end").innerHTML = "TIME UP!!";
+    //////location.reload();
+}
+ 
+}, 1000);
+ 
+    </script>
+    <style>
+        #ctdays, #cthours, #ctmins, #ctsecs{
+            float: left;
+            margin-right: 6px;
+        }
+        .pull-left{
+            float: left!important;font-size: 0.9rem;margin-right:10px;    font-weight: bold;
+        }
+        .countdown
+        {
+            margin-left: 6px;
+            color: #9627b4;
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}
+
+{% block top_section %}
+    <section class="p-head tournament-header"
+             style="background-image: url('{% static "img/assets/profile-header.jpg" %}')">
+        <div class="tournament-details-header">
+            <div class="content">
+                <div class="left">
+                    <img src="{{ tournament.top_image.url }}"
+                         alt="tournament-image" class="t-img">
+                </div>
+                
+                console.log("tournament.state ",tournament.state)
+                <div class="right">
+                    <h2 class="name">{{ tournament.name }}</h2>
+                    <h2 class="game">{{ tournament.game.name }}</h2>
+                    <div class="date">
+                        {% if tournament.state == 'upcoming' %}
+                            <div class="pull-left" id="is_started">{% translate 'Tournament Starts on' %} </div> 
+                            <!-- <span>{{ starts_in_full }}</span> -->
+                            <span>{{tournament_started}}</span>
+                            {% if tournament.label_next_time %}
+                            <span> - {{tournament.label_next_time }}</span>
+                            {% endif %}
+
+                            <!-- <span class="countdown pull-left" id="ct_down">
+                                <p id="ctdays" ></p> <p id="cthours"></p> <p id="ctmins"></p> <p id="ctsecs"></p> <div style="clear:both"></div>
+                                </span> -->
+                          
+                                <h2 id="end"></h2>
+                                <div class="pull-left" id="is_closed"><b>{% translate 'REGISTRATION CLOSES IN' %} </b></div> 
+                                <span class="countdown pull-left" id="ct_down">
+                                    <p id="ctdays" ></p> <p id="cthours"></p> <p id="ctmins"></p> <p id="ctsecs"></p> <div style="clear:both"></div>
+                                </span>
+
+                           
+                            
+  
+
+
+
+
+                            
+                        {% else %}
+                            {% translate 'Tournament Started' %} / {{ tournament_started|date:"M d, Y" }} / {{ tournament_started|time:"h:i A" }} <span></span>  
+                        {% endif %}
+
+                        {% if tournament.state == 'upcoming' %}
+                       
+                        <div class="pull-left exceptcss">/ {{ tournament_closed|date:"M d, Y" }} / {{ tournament_closed|time:"h:i A" }} 
+
+
+                                    {% if tournament.label_next_time %}
+                                      <b> - {{tournament.label_next_time }}</b>
+                                    {% endif %}
+                                  </div>
+
+
+                        {% endif %}
+
+                        
+                        <div style="clear: both;"></div>
+                    </div>
+                    <ul class="tabs-box tabs-container">
+                        <li><a href="#summary" data-id="#summary-box"
+                               class="is-with-side-friends active">{% translate 'Summary' %}</a>
+                        </li>
+                        <li>
+                            {% if user.is_authenticated %}
+                                <a href="#participants" data-id="#participants-box"><b>{% translate 'Participants' %}</b>
+                                    <span class="badge badge-pill">{{ tournament.current_participants }}</span>
+                                </a>
+                            {% else %} 
+                                <a data-toggle="modal"
+                                data-target="#login-modal"><b>{% translate 'Participants' %}</b>
+                                    <span class="badge badge-pill">{{ tournament.current_participants }}</span>
+                                </a>
+                            {% endif %}    
+                        </li>
+                        <li>
+                            {% if 'html5' in tournament.game.game_model|lower %}
+                                
+                            {% if user.is_authenticated %}
+                            <a href="#leaderboard" data-id="#leaderboard-box" id="leaderboard-button">
+                                {% translate 'Leaderboard' %}
+                            </a>
+                            {% else %} 
+                                <a data-toggle="modal"
+                                data-target="#login-modal"><b>{% translate 'Leaderboard' %}</b>
+                                </a>
+                            {% endif %} 
+
+                            {% if tournament.end_date >= currentDate and not tournament.closed_on %}
+                                <script>
+                                    $(document).ready(function () {
+                                        $('#leaderboard-button').on('click', function () {
+                                            fetchLeaderboard();
+                                        });
+
+                                    });
+                                </script>
+                            {% endif %}
+
+                                
+                            {% else %}
+                                {% if tournament.leader_board_link %}
+                                    <a id="practice" href="{{ tournament.leader_board_link }}" target="_blank">
+                                        {% translate 'Leaderboard' %} 
+                                {% else %}
+                                    <a id="practice" href="{% if tournament.leader_board_link %}{{ tournament.leader_board_link }}{% endif %}"
+                                        data-link-android="{{ tournament.game.android_link }}"
+                                        data-link-ios="{{ tournament.game.ios_link }}"
+                                        data-link-pc="{{ tournament.game.pc_link }}"
+                                        target="_blank">
+                                    {% translate 'Practice' %}
+                                {% endif %}
+                                {% endif %}
+                                    
+                                    </a>
+                        </li>
+                        <li id="joinStatus">
+                        {% if participant %}
+                            {% if participant.is_waiting_list %}
+                                <a style="cursor: default" class="disabled">{% translate 'Waiting List' %}</a>
+                            {% else %}
+                               
+                                {% if  tournament.end_date < currentDate or tournament.closed_on%}
+                                    <a class="disabled" style="pointer-events:none">{% translate 'Expired' %} </a>
+                                
+                                    {% else %} 
+                                {% if 'html5' in tournament.game.game_model|lower %}
+                                {% if tournament.started_on  and  tournament.end_date > currentDate  and not tournament.closed_on %}
+                                <!-- onclick="openG('{{ tournament.game.name }}', '{{ tournament.id }}')" -->
+                                    <a data-toggle="modal" id="play-now-link" class="playnow_btn" >
+                                        Play now
+                                    </a>
+                                    <!-- <script>
+                                        function openG(gameName, tournament_id) {
+
+                                            $('#formgameid').attr('action', 'https://mtn.engageplaywin.com/games/tournament/get');
+                                            $("#g").val(gameName);
+                                            $("#t").val(tournament_id);
+
+                                            $('#btn-form-submit').click();
+                                        }
+                                    </script> -->
+
+                                {% else %} 
+                                    <a style="cursor: default">{% translate 'joined' %} <img
+                                        src="/static/img/check.svg"
+                                        class="joined-in" alt=""></a>
+                                {% endif %}
+
+                        {% endif %}
+                        {% else %}
+                            {% if tournament.state == 'past' %}
+                                <a class="disabled" style="pointer-events:none"> {% translate 'Expired' %} </a>
+                            {% elif tournament.closed_on %}
+                                <a data-toggle="modal"
+                                data-target="#user-game-modal"> {% translate 'Closed' %} </a>    
+                            {% else %}
+                                {% if user.is_authenticated %}
+                                    {% if tournament.end_date < currentDate or tournament.closed_on %}
+                                        <a class="disabled" style="pointer-events:none">{% translate 'Expired' %}</a>  
+                                    {% elif tournament.started_on  and  tournament.end_date > currentDate  and not tournament.closed_on %}
+                                        {%  if "html5" not in tournament.game.game_model.lower() %}   
+                                        <a data-toggle="modal"
+                                            data-target="#user-game-modal">{% translate 'In progress' %}
+                                            <img src="/static/img/check.svg" class="joined-in" alt=""></a> 
+                                        {% else %}
+                                        <a  class="register_btn">{% translate 'Register' %}</a>
+                                        
+                                        {% endif %}   
+
+                                    {% elif tournament.close_date < currentDate %}
+                                        <a data-toggle="modal"
+                                        data-target="#user-game-modal"> {% translate 'Closed' %}</a>      
+                                    
+                                    {% else %} 
+                                        <!-- <a data-toggle="modal"
+                                         data-target="#user-game-modal" class="register_btn">{% translate 'Register' %}</a> -->
+                                         <a  class="register_btn">{% translate 'Register' %}</a>
+                                         {% endif %}
+
+                                {% else %}
+                                    {% if tournament.end_date < currentDate or  tournament.closed_on %}
+                                        <a class="disabled" style="pointer-events:none">{% translate 'Expired' %}</a>   
+                                    {% elif tournament.started_on and tournament.end_date > currentDate and not tournament.closed_on%}
+                                        <a class="join-now"
+                                       data-toggle="modal"
+                                       data-target="#login-modal">{% translate 'IN PROGRESS' %}<img src="/static/img/check.svg" class="joined-in" alt=""></a>
+                                    {% elif tournament.close_date <= currentDate %}
+                                         <a data-toggle="modal"
+                                         data-target="#user-game-modal">{% translate 'Closed' %}</a>  
+                                    
+                                    {% else %}    
+                                        <a class="join-now"
+                                        data-toggle="modal"
+                                        data-target="#login-modal">{% translate 'JOIN NOW' %}</a> 
+                                    {% endif %}    
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block content %}
+    <div class="parent-page profile-parent-page profile-contain-friends tournament-page-content">
+        <section class="tab-section page-tab-content p-content"
+                 id="summary-box">
+            <div class="profile-contain">
+                <div class="left">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="tour-details-box">
+                                <div class="left2">
+                                </div>
+                                <div class="right2">
+                                    <div>
+                                        {{ tournament.description|safe }}
+                                        <div class="widget-3 widget">
+                                            <div class="title-wrapper type-2">
+                                                <h3 class="box-title">
+                                                    {% translate 'Tournament Details' %} </h3>
+                                                <div class="clear"></div>
+                                            </div>
+
+                                            <div class="wcontainer p-container">
+                                                <table class="table-1">
+                                                    <tr>
+                                                        <td width="300">{% translate 'Game' %}
+                                                        </td>
+                                                        <td class="font-weight-normal">
+                                                            {{ tournament.game.name }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td width="300">
+                                                            {% translate 'Platform' %}
+                                                        </td>
+                                                        <td class="font-weight-normal">
+                                                            {{tournament.game.platform}}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="300">
+                                                            {% translate 'Time' %}
+                                                        </td>
+                                                        <td class="font-weight-normal">
+                                                            {{tournament_started|time:'h:i A'}}
+                                                            {% if tournament.label_next_time %}
+                                                             {{tournament.label_next_time}}
+                                                             {% endif %}
+                                                        </td>
+                                                    </tr>
+                                                    {% comment %} <tr>
+                                                        <td width="300">
+                                                            {% translate 'Participant Type' %}
+                                                        </td>
+                                                        <td class="font-weight-normal">
+                                                            Single
+                                                        </td>
+                                                    </tr> {% endcomment %}
+                                                     <tr>
+                                                        <td width="300">
+                                                            Format
+                                                        </td>
+                                                        <td class="font-weight-normal">
+                                                            {{ tournament.game.get_game_model_display}}
+                                                            {% comment %} {{ tournament.get_format_display }} {% endcomment %}
+                                                        </td>
+                                                    </tr> 
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <br>
+                                        <div class="widget-3 widget">
+                                            <div class="title-wrapper type-2">
+                                                <h3 class="box-title">
+                                                    {% translate 'Tournament Prizes Worth' %}</h3>
+                                                <div class="clear"></div>
+                                            </div>
+
+                                            <div class="wcontainer p-text">
+                                                {% for prize in tournament.tournamentprize_set.all %}
+                                                    <div class="prize-item">
+                                                        <div class="tt">
+                                                            <span>{{ prize.position|ordinal }}</span>
+                                                            <b>{% translate 'Place' %}</b>
+                                                        </div>
+                                                        <hr>
+                                                        <div class="bb">{{ prize.title }}
+                                                        </div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+
+                                        <br>
+                                        <div class="widget-3 widget">
+                                            <div class="title-wrapper type-2">
+                                                <h3 class="box-title">
+                                                    {% translate 'Tournament Rules' %}</h3>
+                                                <div class="clear"></div>
+                                            </div>
+
+                                            <div class="wcontainer p-text">
+                                                {{ tournament.rules|safe }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-section page-tab-content p-content"
+                 id="participants-box"
+                 style="display: none;">
+            <div class="profile-contain profile-contain-friends"
+                 style="flex-direction: column;">
+                <ul class="friends-list grid type-2" id="participant_list">
+                </ul>
+            </div>
+        </section>
+
+        {% comment %} <section class="side-friends">
+            
+            {% if user.is_authenticated %}
+                <div class="x-header">
+                    <a href="{% url 'profile' %}#friends">
+                        {% translate 'View All' %}
+                    </a>
+                </div>
+                <ul class="friends-list">
+                    {% if user.friends.count > 0 %}
+                        {% for friend in user.friends %}
+                            {% call_method friend 'other' user as other %}
+                            <li>
+                                <a href="/profile/{{ other.uid }}"
+                                class="left">
+                                    <img src="{{ other.profile_image }}"
+                                        class="pro-img" alt="">
+                                    <div class="img">
+                                        <span class="rank">{{ other.level|big_number }}</span>
+                                        {% if other.avatar %}
+                                            <img src="{{ other.avatar.image.url }}"
+                                                alt="">
+                                        {% else %}
+                                            <img src="{% static 'img/profile.png' %}"
+                                                alt="">
+                                        {% endif %}
+                                    </div>
+                                    <div class="content">
+                                        <span class="name">{{{% translate ' other.nickname' %} }}</span>
+                                        <div class="location">
+                                            {% with 'flags/'|add:other.country.code|add:'.png' as flag_static %}
+                                                <img src="{% static flag_static %}"
+                                                    alt="country"
+                                                    style="width: 25px">
+                                            {% endwith %}
+                                            <span>{{ other.country.name }}</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li>{% translate 'No friends found' %}</li>
+                    {% endif %}    
+                </ul>
+            {% endif %}
+        </section> {% endcomment %}
+
+        <section class="tab-section page-tab-content p-content" id="leaderboard-box" style="display: none;">
+            <div class="profile-contain">
+                <div class="left">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="tour-details-box">
+                                <div class="left2"></div>
+                                <div class="right2">
+                                    <div>
+                                        <div class="widget-3 widget">
+                                            <div class="title-wrapper type-2">
+                                                <h3 class="box-title">
+                                                    {% translate 'LEADERBOARD' %}
+                                                </h3>
+                                                <div class="clear"></div>
+                                            </div>
+        
+                                            <div class="wcontainer p-container">
+                                                <table class="table-1 scoreList" >
+                                                    <tr>
+                                                        <td width="150">{% translate 'User' %}</td>
+                                                        <td width="150">{% translate 'Score' %}</td>
+                                                        <td width="150">{% translate 'Rank' %}</td>
+                                                    </tr>
+                                        
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+{% endblock %}
+
+
+{% block modals %}
+    {{ block.super }}
+    <div id="user-game-modal" class="modal fade">
+        <div class="modal-dialog modal-md">
+            {% if not user.is_subscriber and not tournament.allow_free_users and user.subscription == 'free' %}
+            <div class="modal-content" style="background-color:transparent">
+            {% else %}
+            <div class="modal-content"> 
+            {%endif%}
+                {% if user.is_subscriber or tournament.allow_free_users or user.subscription != 'free' %}
+                {% if 'html5' not in tournament.game.game_model|lower %}
+                <div class="close-box">
+                    <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+                </div>
+               {%endif%}
+               {%endif%}
+                   
+                {% if not participant and  tournament.started_on %}
+                {% if 'html5' not in tournament.game.game_model|lower %}
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Cannot join!' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" style="margin: auto">
+                            <p>{% translate 'You cannot join this tournament since it has already started. Register to other tournaments now and win multiple prizes' %}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                       
+                {% elif  participant and  tournament.started_on %}
+                    {% if 'html5' in tournament.game.game_model|lower %}
+                            {% if user.subscription == 'free' or not user.is_billed %}
+                            <div class="modal-content" style="text-align: center; background-color: #1D0F26; border-radius: 10px;"> 
+                                <div class="modal-body" style="padding-top: 47px; width: 84%; margin: 0px auto 6px;">                    
+                                    <div style="color:#FF0090">{% translate 'SUBSCRIBERS ONLY!' %}</div>
+                                    <div style="margin-bottom: 20px;color: #FFF;font-size: 0.8rem;">{% translate 'PLEASE UPGRADE FROM THE PACKAGE TO N100 PACKAGE TO BE ABLE TO JOIN TOURNAMENTS. TO UPGRADE PLEASE CLICK ON THE BUTTON BELOW.' %}</div>                    
+                                    <div class="btn_upgrade" style="cursor: pointer; background-color: #FF0090; height: 44px; padding-top: 10px; font-weight: 800; border-radius: 4px; color: #181022; text-align: center; max-width: 100%; margin: 0px auto 20px;">{% translate 'UPGRADE PACKAGE' %}</div>                   
+                                </div>
+                            </div>
+                            {% else %}
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Good Luck!' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" style="margin: auto">
+                            <p>{% translate 'This tournament is ongoing, enjoy the game. Good Luck!!' %}</p>
+                        </div>
+                    </div>    
+                    {% elif  not participant and  tournament.close_date < currentDate  %}
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Cannot join!' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" style="margin: auto">
+                            <p>{% translate "You cannot join this tournament since it's closed. Register to other tournaments now and win multiple prizes" %}</p>
+                        </div>
+                    </div>  
+                    {% elif not user.is_subscriber and not tournament.allow_free_users %}
+
+                    {% if user.subscription == 'free' %}
+                    <div class="modal-content" style="text-align: center; background-color: #1D0F26; border-radius: 10px;"> 
+                    <div class="modal-body" style="padding-top: 47px; width: 84%; margin: 0px auto 6px;">                    
+                        <div style="color:#FF0090">{% translate 'SUBSCRIBERS ONLY!' %}</div>
+                        <div style="margin-bottom: 20px;color: #FFF;font-size: 0.8rem;">{% translate 'PLEASE UPGRADE FROM THE PACKAGE TO DAILY PACKAGE TO BE ABLE TO JOIN TOURNAMENTS. TO UPGRADE PLEASE CLICK ON THE BUTTON BELOW.' %}</div>                    
+                        <div class="btn_upgrade" style="cursor: pointer; background-color: #FF0090; height: 44px; padding-top: 10px; font-weight: 800; border-radius: 4px; color: #181022; text-align: center; max-width: 100%; margin: 0px auto 20px;">{% translate 'UPGRADE PACKAGE' %}</div>                   
+                    </div>
+                </div>
+
+                    {% else %}
+
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Subscribers Only!' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" style="margin: auto">                             
+                            <p>{% translate 'Subscribe now to be able to join any upcoming tournament.' %}</p>                             
+                        </div>
+                    </div>
+                    {% endif %}  
+
+                  {% elif not can_join %}
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Upgrade Subscription' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row text-center" style="margin: auto">
+                            {% comment %} <p>{% translate 'You are allowed to join one tournament per day. Please upgrade your package to join multiple tournaments per day or click on Pay N 30 fee' %}</p> {% endcomment %}
+                            <p>{% translate 'You are allowed to join one tournament per day. Please upgrade your package to join multiple tournaments per day' %}</p>
+                            <div class="col-md-12"
+                                 style="text-align: center">
+                                <button type="button" data-dismiss="modal" class="btn2 big" id="upgrade-btn">
+                                    {% translate 'Upgrade' %}
+                                </button>
+                                {% comment %} <button type="button" data-dismiss="modal" class="btn2 big" id="pay-btn">
+                                    {% translate 'Pay N 30 fee' %}
+                                </button> {% endcomment %}
+                                <button type="button" data-dismiss="modal" class="btn2 big">
+                                    {% translate 'Cancel' %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% elif tournament.minimum_profile_level and user.level < tournament.minimum_profile_level and tournament.free_open_date > currentDate %}
+                    <div class="modal-header">
+                        <h3 class="box-title">{% translate 'Your profile level is {{ user.level }}!' %}</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row text-center" style="margin: auto">
+                            <p>{% translate 'The minimum profile level required to join this tournament is {{ tournament.minimum_profile_level }}' %}.</p>
+                        </div>
+                    </div>
+                  
+                {% else %}
+                    <div class="modal-header">
+                        <h3 class="box-title">Confirm your
+                            "{{ tournament.game.name }}" account</h3>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <form id="set-game-account" style="width: 100%">
+                                {% csrf_token %}
+                                <div class="col-md-12 mb-3">
+                                    <input hidden type="text" name="game"
+                                           value="{{ tournament.game.id }}"/>
+                                    <input hidden type="text" name="tournament"
+                                           value="{{ tournament.id }}"/>       
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    {% if game_account %}
+                                        <label for="gacc1">'Your IGN (In Game Name) is the name on your game profile and it is required to participate in the tournament. 
+                                            Incorrect IGN or name misplacement may lead to disqualification.'</label>
+                                        <input type="text" class="input1"
+                                               name="account" id="gacc1"
+                                               placeholder="{% translate 'Enter your game account' %}" required
+                                               value="{{ game_account.account }}"
+                                        />
+                                    {% else %}
+                                        <label for="gacc1">{% translate 'Your IGN (In Game Name) is the name on your game profile and it is required to participate in the tournament. 
+                                            Incorrect IGN or name misplacement may lead to disqualification.' %}</label>
+                                        <input type="text" class="input1"
+                                               name="account" id="gacc1"
+                                               placeholder="{% translate 'Enter your game account' %}" required
+                                        />
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-12"
+                                     style="text-align: right">
+                                    <button type="submit" class="btn2 big">
+                                        {% translate 'Submit' %}
+                                    </button>
+                                    <div class="error_msg" style="text-align: left;color: red;font-size: 13px;position: absolute; bottom: 7px;left: 16px;"></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <div id="user-game-new-modal" class="modal fade">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="close-box">
+                    <a data-dismiss="modal" href=""><i class="fas fa-times"></i></a>
+                </div>
+                
+                <div class="modal-header">
+                    <h3 class="box-title">Confirm your
+                        "{{ tournament.game.name }}" account</h3>
+                    <div class="clear"></div>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="set-game-new-account" style="width: 100%">
+                            {% csrf_token %}
+                            <div class="col-md-12 mb-3">
+                                <input hidden type="text" name="game"
+                                        value="{{ tournament.game.id }}"/>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                {% if game_account %}
+                                    <label for="gacc2">{% translate 'Your IGN (In Game Name) is the name on your game profile and it is required to participate in the tournament. 
+                                        Incorrect IGN or name misplacement may lead to disqualification.' %}</label>
+                                    <input type="text" class="input1"
+                                            name="account" id="gacc2"
+                                            placeholder="{% translate 'Enter your game account' %}"
+                                            value="{{ game_account.account }}"
+                                    />
+                                {% else %}
+                                <label for="gacc2">{% translate 'Your IGN (In Game Name) is the name on your game profile and it is required to participate in the tournament. 
+                                    Incorrect IGN or name misplacement may lead to disqualification.' %}</label>
+                                    <input type="text" class="input1"
+                                            name="account" id="gacc2"
+                                            placeholder="{% translate 'Enter your game account' %}"
+                                    />
+                                {% endif %}
+                            </div>
+                            <div class="col-md-12"
+                                    style="text-align: right">
+                                <button type="submit" class="btn2 big"  >
+                                    {% translate 'Submit' %}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+{% endblock %}
